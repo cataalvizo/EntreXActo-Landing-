@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Acto</title>
+<meta name="claude:search" content="Landing page de escritorio en cuadros de 1920x1080 para un proyecto de tesis de diseño llamado Entre Acto. Primer cuadro rojo con título angular entre paréntesis punteados y cintas DESBORDE que aparecen al mover el mouse. Al scrollear aparece una cita sobre el teatro con fotos de archivo que surgen al pasar el cursor, y luego un render del Espacio Diagonal que se achica para dar lugar al texto del proyecto.">
+<style>
+@font-face{font-family:"Manifont Grotesk";src:url(fonts/book.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Manifont Grotesk";src:url(fonts/book-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:"Manifont Grotesk";src:url(fonts/bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Manifont Grotesk";src:url(fonts/bold-italic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:block}
+@font-face{font-family:"Manifont Grotesk Dot";src:url(fonts/book-dot.woff2) format("woff2");font-weight:400;font-display:block}
+:root{--rojo:#ff1a0a;--linea:#ff2a1a;--s:1;color-scheme:light}
+*{box-sizing:border-box}
+html{height:100%;overflow-y:scroll;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;font-family:"Manifont Grotesk",sans-serif;color:#000;background:#fff}
+.frame{position:relative;height:100vh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;transform:translate(-50%,-50%) scale(var(--s))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ GRILLA FIJA (bordes de la pantalla) ============ -->
+<style>
+#chrome{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .5s}
+body.claro #chrome{opacity:1}
+#chrome .ln{position:absolute;border-color:var(--linea)}
+.l-top{left:0;right:0;top:0;border-top:1px solid}
+.barra{position:absolute;left:0;right:0;top:0;height:calc(88px*var(--s));background:#fff;transition:background .3s}
+body.rojo .barra{background:var(--rojo)}
+body.rojo #chrome .ln{border-color:#000}
+.l-bot{left:0;right:0;bottom:0;border-bottom:1px solid}
+.l-h{left:0;right:0;top:calc(88px*var(--s));border-top:1px solid}
+.l-v{top:0;bottom:0;border-left:1.5px dashed}
+#chrome .l-h,.l-top,.l-bot{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
+#chrome .l-v{transform:scaleY(0);transform-origin:top;transition:transform 1.2s cubic-bezier(.6,0,.2,1) .2s}
+body.grilla #chrome .ln{transform:none}
+.ch{position:absolute;pointer-events:auto;opacity:0;transition:opacity .6s .5s}
+body.grilla .ch{opacity:1}
+.logo{left:calc(86px*var(--s));top:calc(20px*var(--s));transform:scale(var(--s));transform-origin:0 0;display:flex;align-items:center;gap:2px;font-size:23px;letter-spacing:-.01em;color:#000;text-decoration:none}
+.logo svg{display:block}
+.mini-sec{right:calc(52px*var(--s));top:calc(34px*var(--s));transform:scale(var(--s));transform-origin:100% 0;margin:0;font-size:14px;display:flex;align-items:center;gap:4px}
+.folio{left:calc(16px*var(--s));bottom:calc(46px*var(--s));margin:0;font-size:15px;transform:scale(var(--s)) rotate(-90deg);transform-origin:0 100%;translate:calc(16px*var(--s)) 0}
+</style>
+<div id="chrome" aria-hidden="false">
+  <div class="barra"></div>
+  <div class="ln l-top"></div>
+  <div class="ln l-bot"></div>
+  <div class="ln l-h"></div>
+  <div class="ln l-v" style="left:0"></div>
+  <div class="ln l-v" style="left:calc(52px*var(--s))"></div>
+  <div class="ln l-v" style="right:calc(180px*var(--s))"></div>
+  <div class="ln l-v" style="right:0"></div>
+  <a class="ch logo" href="#inicio" aria-label="Volver al inicio">
+    <svg width="12" height="38" viewBox="0 0 130 450" aria-hidden="true"><polygon points="88,6 122,22 76,112 58,225 76,338 122,428 88,444 34,340 10,225 34,110" fill="none" stroke="#000" stroke-width="9" stroke-dasharray="20 16"/></svg>
+    <span>Entre</span>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#000" stroke-width=".9" stroke-dasharray="2 1.5"><rect x="9.5" y="-2" width="5" height="28" transform="rotate(45 12 12)"/><rect x="9.5" y="-2" width="5" height="28" transform="rotate(-45 12 12)"/></g></svg>
+    <span>Acto</span>
+    <svg width="12" height="38" viewBox="0 0 130 450" aria-hidden="true" style="transform:scaleX(-1)"><polygon points="88,6 122,22 76,112 58,225 76,338 122,428 88,444 34,340 10,225 34,110" fill="none" stroke="#000" stroke-width="9" stroke-dasharray="20 16"/></svg>
+  </a>
+  <p class="ch mini-sec">G34 <svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><line x1="0" y1="9" x2="40" y2="1" stroke="#000"/></svg> S1</p>
+  <p class="ch folio" id="folio">/Ø1</p>
+</div>
+
+<!-- ============ FRAME 0 · INICIO ============ -->
+<section class="frame" id="inicio" style="background:var(--rojo)">
+<div class="stage" id="hero" style="background:var(--rojo);cursor:crosshair;overflow:hidden">
+<style>
+.meta{position:absolute;top:72px;font-size:19px;line-height:1.42;letter-spacing:.02em;margin:0;z-index:3}
+.meta p{margin:0 0 34px}
+.izq{left:56px}
+.der{right:62px;text-align:right}
+.sec{display:inline-flex;align-items:center;gap:6px}
+.sec svg{display:block}
+.titulo{position:absolute;left:0;right:0;bottom:0;height:470px;margin:0;padding:0 44px;display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none;font:inherit}
+.palabra{font-weight:400;font-size:270px;line-height:1;letter-spacing:-.02em}
+.par{flex:none;width:130px;height:450px}
+.par.r{transform:scaleX(-1)}
+.x{position:relative;flex:none;width:300px;height:300px}
+.x span{position:absolute;left:120px;top:-30px;width:60px;height:360px;border:5px dashed #000}
+.x span:first-child{transform:rotate(45deg)}
+.x span:last-child{transform:rotate(-45deg)}
+#cintas{position:absolute;inset:0;z-index:4;pointer-events:none}
+.cinta{position:absolute;display:flex;align-items:center;gap:22px;height:84px;padding:0 34px 0 22px;background:var(--rojo);border:1.5px dotted #000;font-size:64px;line-height:1;white-space:nowrap;animation:cinta var(--vida,2600ms) cubic-bezier(.22,.7,.2,1) forwards}
+.cinta svg{flex:none}
+@keyframes cinta{0%{clip-path:inset(0 100% 0 0)}16%{clip-path:inset(0 0 0 0)}72%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+</style>
+<div class="meta izq">
+  <p>(LANDING PAGE)<br>PROYECTO TESIS</p>
+  <p>DISEÑO UTDT<br><i>LABVII</i></p>
+</div>
+<div class="meta der">
+  <p class="sec">G34 <svg width="52" height="14" viewBox="0 0 52 14" aria-hidden="true"><line x1="0" y1="13" x2="52" y2="1" stroke="#000" stroke-width="1.2"/></svg> S1</p>
+  <p>CATALINA ALVIZO<br>MORA JÁUREGUI<br>CATALINA MANTOVANI</p>
+</div>
+<h1 class="titulo" aria-label="Entre Acto">
+  <svg class="par l" viewBox="0 0 130 450" aria-hidden="true"><polygon points="88,6 122,22 76,112 58,225 76,338 122,428 88,444 34,340 10,225 34,110" fill="none" stroke="#000" stroke-width="6" stroke-dasharray="16 10"/></svg>
+  <span class="palabra">Entre</span>
+  <span class="x" aria-hidden="true"><span></span><span></span></span>
+  <span class="palabra">Acto</span>
+  <svg class="par r" viewBox="0 0 130 450" aria-hidden="true"><polygon points="88,6 122,22 76,112 58,225 76,338 122,428 88,444 34,340 10,225 34,110" fill="none" stroke="#000" stroke-width="6" stroke-dasharray="16 10"/></svg>
+</h1>
+<div id="cintas" aria-hidden="true"></div>
+</div>
+</section>
+
+<!-- Texto que entra línea por línea (máscara) -->
+<style>
+.mask .l{display:block;overflow:hidden;padding:0 .12em .14em;margin:0 -.12em -.14em}
+.mask .l>span{display:block;transform:translateY(105%);opacity:0;transition:transform 1s cubic-bezier(.16,.84,.24,1),opacity .9s ease}
+.mask.in .l>span{transform:none;opacity:1}
+.italica{margin:0;font-style:italic;font-weight:400;font-size:52px;line-height:57px;letter-spacing:-.025em;white-space:nowrap}
+.fade{opacity:0;translate:0 18px;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.fade.in{opacity:1;translate:0 0}
+</style>
+
+<!-- ============ FRAME 1 · CITA ============ -->
+<section class="frame" id="cita" data-folio="/Ø1">
+<div class="stage">
+<style>
+.comilla{position:absolute;width:170px;height:130px;z-index:2}
+.comilla text{font-size:420px}
+.cita-txt{position:absolute;left:264px;top:493px;z-index:2;cursor:default}
+#fotos{position:absolute;inset:0;z-index:3;pointer-events:none}
+.foto{position:absolute;display:block;object-fit:cover;animation:foto 1000ms steps(1,end) forwards}
+@keyframes foto{0%{opacity:1}100%{opacity:0}}
+</style>
+<svg class="comilla fade" data-revela style="left:100px;top:440px" viewBox="0 0 170 130" aria-hidden="true"><text x="-8" y="320" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="12 8">“</text></svg>
+
+<blockquote class="cita-txt italica mask" id="citaTxt" data-revela>
+  <span class="l"><span>El teatro es un pilar esencial de la experiencia</span></span>
+  <span class="l"><span>humana; nos recuerda el poder de los</span></span>
+  <span class="l"><span>momentos compartidos en vivo y la naturaleza</span></span>
+  <span class="l"><span>perdurable de las historias que contamos.</span></span>
+  <span class="l"><span>Mientras existan historias por contar, el teatro</span></span>
+  <span class="l"><span>seguirá desempeñando un papel fundamental</span></span>
+  <span class="l"><span>en la configuración de nuestra comprensión de</span></span>
+  <span class="l"><span>nosotros mismos y del mundo que habitamos.</span></span>
+</blockquote>
+
+<svg class="comilla fade" data-revela style="left:1322px;top:836px" viewBox="0 0 170 130" aria-hidden="true"><text x="-8" y="320" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="12 8">”</text></svg>
+<div id="fotos" aria-hidden="true"></div>
+</div>
+</section>
+
+<!-- ============ FRAME 2 · ESPACIO DIAGONAL (fijo: la foto se achica) ============ -->
+<style>
+#diagonal{height:200vh;overflow:visible;scroll-snap-align:none}
+#diagonal .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+#diagonal .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#diagonal .stage{overflow:visible}
+#render{position:absolute;display:block;object-fit:cover;z-index:1}
+.proy-txt{position:absolute;left:1180px;top:693px;z-index:2}
+.pie{position:absolute;right:787px;top:944px;margin:0;font-size:19px;z-index:2}
+</style>
+<section class="frame" id="diagonal" data-folio="/Ø2">
+  <div class="snap" style="top:0"></div>
+  <div class="snap" style="top:100vh"></div>
+  <div class="pin">
+    <div class="stage">
+      <img id="render" src="img/diagonal.jpg" alt="Render del Espacio Diagonal: fachada con andamios rojos y una sala abierta a la vereda con afiches y señalética amarilla">
+      <h2 class="proy-txt italica mask" id="proyTxt">
+        <span class="l"><span>Entre X Acto busca</span></span>
+        <span class="l"><span>transformar la</span></span>
+        <span class="l"><span>experiencia teatral en un</span></span>
+        <span class="l"><span>registro vivo y recorrible</span></span>
+      </h2>
+      <p class="pie fade" id="pie">( Proyecto / Espacio Diagonal )</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 3 · MAPA (fijo: sube el mapa, aparecen los puntos) ============ -->
+<style>
+#mapa{height:200vh;overflow:visible;scroll-snap-align:none}
+#mapa .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+#mapa .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#mapa .stage{overflow:visible}
+.v790{position:absolute;top:0;bottom:0;left:calc(50% + (790px - 960px)*var(--s));border-left:1.5px dashed var(--linea);z-index:2}
+.h1034{position:absolute;left:0;right:0;top:calc(50% + (1034px - 540px)*var(--s));border-top:1px solid var(--linea);z-index:2}
+.rotulo{position:absolute;left:95px;top:154px;margin:0;font-style:italic;font-size:24px;letter-spacing:-.02em;transition:opacity .5s}
+.inv1{position:absolute;left:90px;top:245px;margin:0}
+.inv2{position:absolute;left:90px;top:495px;margin:0}
+.inv2 .c{opacity:0}
+.inv2 .c.on{opacity:1}
+.inv2 mark{color:inherit;background:linear-gradient(#fbff66,#fbff66) no-repeat 0 0/0% 100%;transition:background-size .7s cubic-bezier(.6,0,.2,1);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+.inv2.marca mark{background-size:100% 100%}
+#mapaImg{position:absolute;left:800px;top:92px;width:930px;height:940px;will-change:transform}
+#mapaImg img{position:absolute;inset:0;width:100%;height:100%}
+#puntos{position:absolute;inset:0}
+.pt{position:absolute;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pt.b{width:19px;height:19px;margin:-9.5px 0 0 -9.5px}
+.pt.on{transform:scale(1)}
+.pct{position:absolute;left:1190px;top:790px;width:620px;height:240px;transform:rotate(-12deg);transform-origin:left bottom;display:flex;align-items:center;justify-content:space-between;color:#ff0d0d;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.sin-anim .pct,.sin-anim .inv2 mark,.sin-anim .pt{transition:none!important}
+.pct.in{clip-path:inset(-40% -40% -40% -40%)}
+.pct b{white-space:nowrap;font-weight:400;font-size:150px;letter-spacing:.05em;line-height:1}
+.pct svg{flex:none}
+.cero{position:relative;display:inline-block}
+.cero::after{content:"";position:absolute;left:50%;top:43%;width:.072em;height:.54em;background:currentColor;transform:translate(-50%,-50%) rotate(16deg)}
+</style>
+<section class="frame" id="mapa" data-folio="/Ø3">
+  <div class="snap" style="top:0"></div>
+  <div class="snap" style="top:100vh"></div>
+  <div class="pin">
+    <div class="v790"></div>
+    <div class="h1034"></div>
+    <div class="stage">
+      <p class="rotulo" id="rotulo">/ Investigación</p>
+      <h2 class="inv1 italica mask" id="inv1">
+        <span class="l"><span>La ciudad de Buenos Aires es</span></span>
+        <span class="l"><span>una de las metrópolis con</span></span>
+        <span class="l"><span>más cantidad de teatros x</span></span>
+        <span class="l"><span>habitante del mundo.</span></span>
+      </h2>
+      <p class="inv2 italica" id="inv2"><span class="tl">En total, existen 541 salas de</span><br><span class="tl">teatro, <mark>491 son de teatro</mark></span><br><span class="tl"><mark>independiente.</mark></span></p>
+      <div id="mapaImg">
+        <img src="img/mapa.png" alt="Mapa de la Ciudad de Buenos Aires dividido por comunas, con un punto por cada sala de teatro">
+        <div id="puntos" aria-hidden="true"></div>
+      </div>
+      <div class="pct" id="pct" aria-label="90,76 por ciento">
+        <svg width="60" height="150" viewBox="0 0 60 150" aria-hidden="true"><path d="M44 4 L58 10 L30 60 L30 92 L58 140 L44 146 L14 94 L14 58 Z" fill="none" stroke="#ff0d0d" stroke-width="4" stroke-dasharray="9 6"/></svg>
+        <b aria-hidden="true">9<span class="cero">0</span>,76%</b>
+        <svg width="60" height="150" viewBox="0 0 60 150" aria-hidden="true" style="transform:scaleX(-1)"><path d="M44 4 L58 10 L30 60 L30 92 L58 140 L44 146 L14 94 L14 58 Z" fill="none" stroke="#ff0d0d" stroke-width="4" stroke-dasharray="9 6"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 4 · ARCHIVO (rojo → línea diagonal → scroll lateral → afiches) ============ -->
+<style>
+#archivo{height:300vh;overflow:visible;scroll-snap-align:none}
+#archivo .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+#archivo .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.track{position:absolute;top:0;left:0;height:100%;width:200vw;display:flex;will-change:transform}
+.panel{position:relative;flex:none;width:100vw;height:100%;overflow:hidden}
+.dato{position:absolute;left:90px;top:700px;margin:0;font-weight:400;font-size:112px;line-height:115px;letter-spacing:-.01em;white-space:nowrap}
+#linea{position:absolute;left:0;top:0;width:200vw;height:100%;pointer-events:none;z-index:3;overflow:visible;transition:opacity .6s}
+#archivo.sinlinea #linea{opacity:0}
+.grande{position:absolute;margin:0;font-style:italic;font-weight:400;font-size:110px;line-height:115px;letter-spacing:-.02em;white-space:nowrap;z-index:1}
+.mask.out .l>span{transform:translateY(-105%);opacity:0}
+.af{position:absolute;display:block;object-fit:cover;opacity:0;z-index:2}
+.af.on{opacity:1}
+</style>
+<section class="frame" id="archivo" data-folio="/Ø4">
+  <div class="snap" style="top:0"></div>
+  <div class="snap" style="top:100vh"></div>
+  <div class="snap" style="top:200vh"></div>
+  <div class="pin">
+    <div class="track" id="track">
+      <svg id="linea" aria-hidden="true">
+        <defs><mask id="trazo" maskUnits="userSpaceOnUse"><line id="lineaMask" stroke="#fff" stroke-width="6"/></mask></defs>
+        <line id="lineaVis" stroke="#000" stroke-width="1.5" stroke-dasharray="7 6" mask="url(#trazo)"/>
+      </svg>
+      <div class="panel" style="background:var(--rojo)">
+        <div class="stage">
+          <h2 class="dato mask" id="dato">
+            <span class="l"><span>En 2<span class="cero">0</span>26, se realizaron</span></span>
+            <span class="l"><span>5.5<span class="cero">0</span>5 espectaculos</span></span>
+            <span class="l"><span>independientes en CABA</span></span>
+          </h2>
+        </div>
+      </div>
+      <div class="panel" style="background:#fff">
+        <div class="stage">
+          <h2 class="grande mask" id="pregunta" style="left:118px;top:140px">
+            <span class="l"><span>¿Qué pasa con todo ese</span></span>
+            <span class="l"><span>material producido?</span></span>
+          </h2>
+        <img class="af" src="img/afiches/59-1.jpg" alt="" style="left:248px;top:159px;width:130px;height:292px">
+        <img class="af" src="img/afiches/23-3.jpg" alt="" style="left:505px;top:310px;width:275px;height:121px">
+        <img class="af" src="img/afiches/9-3.jpg" alt="" style="left:950px;top:306px;width:129px;height:288px">
+        <img class="af" src="img/afiches/20-18.jpg" alt="" style="left:1225px;top:130px;width:126px;height:282px">
+        <img class="af" src="img/afiches/24-3.jpg" alt="" style="left:303px;top:592px;width:327px;height:148px">
+        <img class="af" src="img/afiches/18-2.jpg" alt="" style="left:752px;top:586px;width:129px;height:288px">
+        <img class="af" src="img/afiches/82-1.jpg" alt="" style="left:1541px;top:438px;width:119px;height:273px">
+        <img class="af" src="img/afiches/71-1.jpg" alt="" style="left:1296px;top:510px;width:124px;height:282px" data-marca>
+        <img class="af" src="img/afiches/72-1.jpg" alt="" style="left:129px;top:730px;width:130px;height:298px">
+        <img class="af" src="img/afiches/21-2.jpg" alt="" style="left:1070px;top:740px;width:125px;height:284px" data-marca>
+        <img class="af" src="img/afiches/11-4.jpg" alt="" style="left:500px;top:868px;width:133px;height:212px">
+        <img class="af" src="img/afiches/12-2.jpg" alt="" style="left:1325px;top:902px;width:283px;height:125px" data-marca>
+          <h2 class="grande mask" id="sinoguarda" style="left:880px;top:770px">
+            <span class="l"><span>Si no se guarda,</span></span>
+            <span class="l"><span>desaparece</span></span>
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 5 · OPORTUNIDAD (el contenido sube dentro del cuadro) ============ -->
+<style>
+#opor{height:200vh;overflow:visible}
+#opor .snap,#prop .snap{position:absolute;left:0;width:1px;height:1px}
+#opor .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#lienzo{position:absolute;left:0;top:0;width:1920px;height:1492px;will-change:transform}
+.media{position:absolute;margin:0;font-style:italic;font-weight:400;font-size:58px;line-height:62px;letter-spacing:-.025em;white-space:nowrap}
+.foto-op{position:absolute;display:block;object-fit:cover}
+#op1{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.65,0,.25,1) .5s}
+#op2{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.65,0,.25,1) .3s}
+#op1.in,#op2.in{clip-path:inset(0 0 0 0)}
+#opLinea{position:absolute;left:670px;top:580px;overflow:visible;clip-path:inset(0 100% 100% 0);transition:clip-path 1s cubic-bezier(.5,0,.3,1) .1s}
+#opLinea.in{clip-path:inset(0 0 0 0)}
+</style>
+<section class="frame" id="opor" data-folio="/Ø5">
+  <div class="snap" style="top:0"></div>
+  <div class="snap" style="top:100vh"></div>
+  <div class="pin">
+    <div class="stage">
+      <div id="lienzo">
+        <p class="rotulo fade" id="opRot" style="left:95px;top:154px">/ Oportunidad de diseño</p>
+        <h2 class="media mask" id="opTxt1" style="left:82px;top:226px">
+          <span class="l"><span>Actualmente existe una gran</span></span>
+          <span class="l"><span>pérdida de material histórico</span></span>
+          <span class="l"><span>debido a la falta de un archivo</span></span>
+          <span class="l"><span>que lo guarde y conserve</span></span>
+        </h2>
+        <img class="foto-op" id="op1" src="img/oport1.jpg" alt="Cuatro actrices maquilladas posando juntas, foto de archivo en blanco y negro" style="left:1020px;top:196px;width:717px;height:404px">
+        <svg id="opLinea" width="420" height="237" viewBox="0 0 420 237" aria-hidden="true"><line x1="0" y1="0" x2="420" y2="237" stroke="#ff2a1a" stroke-width="1.5" stroke-dasharray="6 5"/></svg>
+        <img class="foto-op" id="op2" src="img/oport2.jpg" alt="Escena teatral en blanco y negro: una mujer se cubre la cara junto a un hombre sentado en un sillón" style="left:80px;top:900px;width:687px;height:505px">
+        <h2 class="media mask" id="opTxt2" style="left:1116px;top:782px">
+          <span class="l"><span>Para garantizar que eso no</span></span>
+          <span class="l"><span>suceda hacia el futuro, se</span></span>
+          <span class="l"><span>debe generar un archivo en</span></span>
+          <span class="l"><span>el presente que organice y</span></span>
+          <span class="l"><span>recopile lo contemporáneo,</span></span>
+          <span class="l"><span>además de lo histórico</span></span>
+          <span class="l"><span>existente y recuperable</span></span>
+        </h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 6 · PROPUESTA ============ -->
+<style>
+#prop .stage{overflow:hidden}
+.enorme{position:absolute;left:100px;top:160px;margin:0;font-style:italic;font-weight:400;font-size:122px;line-height:135px;letter-spacing:-.03em;white-space:nowrap}
+.enorme mark{color:inherit;background:linear-gradient(#fbff66,#fbff66) no-repeat 0 0/0% 100%;transition:background-size .8s cubic-bezier(.6,0,.2,1);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.12em}
+.enorme mark.m2{transition-delay:.7s}
+.enorme.marca mark{background-size:100% 100%}
+</style>
+<section class="frame" id="prop" data-folio="/Ø6">
+  <div class="stage">
+    <h2 class="enorme mask" id="propTxt">
+      <span class="l"><span>El proyecto propone la gestión y</span></span>
+      <span class="l"><span>recopilación del material</span></span>
+      <span class="l"><span>existente en un <mark>archivo</mark></span></span>
+      <span class="l"><span><mark>colaborativo</mark>, expuesto para su</span></span>
+      <span class="l"><span>visibilización y la <mark class="m2">recreación de</mark></span></span>
+      <span class="l"><span><mark class="m2">la experiencia efímera teatral</mark></span></span>
+    </h2>
+  </div>
+</section>
+
+<!-- ============ FRAME 7 · ESPACIO DIAGONAL ============ -->
+<style>
+.v-sec{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--linea);z-index:2;pointer-events:none}
+.h-sec{position:absolute;left:0;right:0;top:calc(50% + (1034px - 540px)*var(--s));border-top:1px solid #333;z-index:2;pointer-events:none}
+#espd .stage{overflow:visible}
+.cinta-am{position:absolute;left:-260px;top:132px;width:2500px;height:96px;background:#fbff66;border-top:1.5px dotted #000;border-bottom:1.5px dotted #000;transform:rotate(-6.7deg);overflow:hidden;z-index:3;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.65,0,.25,1)}
+.cinta-am.in{clip-path:inset(0 0 0 0)}
+.cinta-am .rueda{display:flex;align-items:center;gap:34px;height:100%;width:max-content;animation:rueda 38s linear infinite;font-style:italic;font-size:40px;letter-spacing:-.02em;white-space:nowrap;padding-left:34px}
+.cinta-am .sep{flex:none}
+@keyframes rueda{to{transform:translateX(-33.333%)}}
+.caja{position:absolute;margin:0;padding:6px 18px 8px;border:1px dashed #000;font-size:76px;line-height:1;letter-spacing:-.01em;opacity:0;transition:opacity .35s,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.caja.in{opacity:1}
+#cEsp{left:108px;top:430px;transform:rotate(-9deg) scale(.6)}
+#cEsp.in{transform:rotate(-9deg)}
+#cDia{left:296px;top:512px;transform:rotate(8deg) scale(.6);transition-delay:0s,.15s}
+#cDia.in{transform:rotate(8deg)}
+.chica{position:absolute;margin:0;font-style:italic;font-weight:400;font-size:34px;line-height:35px;letter-spacing:-.02em;white-space:nowrap}
+.regular{position:absolute;margin:0;font-weight:400;font-size:32px;line-height:35px;letter-spacing:-.01em;white-space:nowrap}
+.dibujo{position:absolute;display:block;mix-blend-mode:multiply;opacity:0;translate:0 30px;transition:opacity 1s ease .3s,translate 1.2s cubic-bezier(.2,.7,.2,1) .3s}
+.dibujo.in{opacity:1;translate:0 0}
+</style>
+<section class="frame" id="espd" data-folio="/Ø7">
+  <div class="v-sec" style="left:calc(50% + (790px - 960px)*var(--s))"></div>
+  <div class="h-sec"></div>
+  <div class="stage">
+    <div class="cinta-am" id="cintaAm" aria-label="(Entre X Acto) ¿Cómo se archiva lo efímero?"><div class="rueda" aria-hidden="true"><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo se archiva lo efímero?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo se archiva lo efímero?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo se archiva lo efímero?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg></div></div>
+    <h2 style="margin:0">
+      <span class="caja" id="cEsp">Espacio</span>
+      <span class="caja" id="cDia">Diagonal</span>
+    </h2>
+    <p class="chica mask" id="espTxt" style="left:125px;top:735px">
+      <span class="l"><span>Diagonal es la materialización</span></span>
+      <span class="l"><span>del archivo y la</span></span>
+      <span class="l"><span>representación de la</span></span>
+      <span class="l"><span>experiencia efímera del teatro</span></span>
+    </p>
+    <img class="dibujo" id="dib1" src="img/diag/dibujo1.png" alt="Dibujo isométrico del Espacio Diagonal: estructura de andamios con paneles en X sobre la sala" style="left:840px;top:320px;width:850px;height:580px">
+  </div>
+</section>
+
+<!-- ============ FRAME 8 · FOYER + RENDERS (scroll lateral) ============ -->
+<style>
+#foyer{height:500vh;overflow:visible}
+#foyer .snap{position:absolute;left:0;width:1px;height:1px}
+#foyer .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.track5{position:absolute;top:0;left:0;height:100%;width:500vw;display:flex;will-change:transform}
+.pb{position:absolute;left:146px;top:378px;margin:0;font-size:52px;line-height:1;transform:rotate(-8deg)}
+.foyer-caja{position:absolute;left:150px;top:438px;width:285px;height:108px;background:#fbff66;border:1px dashed #000;transform:rotate(-8deg);display:flex;align-items:center;padding-left:40px;font-size:72px;margin:0;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.65,0,.25,1) .2s}
+.foyer-caja.in{clip-path:inset(0 0 0 0)}
+.render{position:absolute;display:block;object-fit:cover;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.65,0,.25,1)}
+.render.in{clip-path:inset(0 0 0 0)}
+</style>
+<section class="frame" id="foyer" data-folio="/Ø8">
+  <div class="snap" style="top:0"></div>
+  <div class="snap" style="top:100vh"></div>
+  <div class="snap" style="top:200vh"></div>
+  <div class="snap" style="top:300vh"></div>
+  <div class="snap" style="top:400vh"></div>
+  <div class="pin">
+    <div class="track5" id="track5">
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (790px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <p class="pb fade">(PB)</p>
+          <h2 class="foyer-caja">Foyer</h2>
+          <p class="regular mask" style="left:173px;top:603px">
+            <span class="l"><span>Este piso incluye un espacio</span></span>
+            <span class="l"><span>libre para ensayos, al igual que</span></span>
+            <span class="l"><span>las escaleras que conducen al</span></span>
+            <span class="l"><span>entrepiso y primer subsuelo,</span></span>
+            <span class="l"><span>donde se haya el archivo</span></span>
+          </p>
+          <img class="dibujo" src="img/diag/dibujo2.png" alt="Dibujo isométrico de la planta baja: escalera, barandas y tarimas modulares" style="left:840px;top:320px;width:850px;height:520px">
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/fachada.jpg" alt="Render de la fachada con la marquesina de andamios rojos" style="left:55px;top:244px;width:1150px;height:790px">
+          <p class="regular mask" style="left:1293px;top:603px">
+            <span class="l"><span>La fachada cuenta con una</span></span>
+            <span class="l"><span>marquesina que funciona para</span></span>
+            <span class="l"><span>exteriorizar y acercar el teatro</span></span>
+            <span class="l"><span>independiente a la calle, al</span></span>
+            <span class="l"><span>igual que para comunicar las</span></span>
+            <span class="l"><span>actividades que suceden</span></span>
+            <span class="l"><span>dentro del Espacio Diagonal</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (805px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/marquesina.jpg" alt="Render de la marquesina vista desde abajo y el acceso a la planta baja" style="left:53px;top:90px;width:752px;height:940px">
+          <p class="regular mask" style="left:894px;top:603px">
+            <span class="l"><span>La marquesina sobresale del</span></span>
+            <span class="l"><span>edificio siguiendo las lógicas</span></span>
+            <span class="l"><span>constructivas de la circulación.</span></span>
+            <span class="l"><span>Busca llamar la atención de los</span></span>
+            <span class="l"><span>peatones al igual que los</span></span>
+            <span class="l"><span>carteles de los teatros</span></span>
+            <span class="l"><span>comerciales en Av Corrientes</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/acceso.jpg" alt="Render de la planta libre de acceso con señalética amarilla y verde en piso y paredes" style="left:53px;top:320px;width:1151px;height:714px">
+          <p class="regular mask" style="left:1293px;top:603px">
+            <span class="l"><span>La planta libre de acceso al</span></span>
+            <span class="l"><span>espacio invita a los peatones a</span></span>
+            <span class="l"><span>entrar en el edificio, guiados</span></span>
+            <span class="l"><span>por la señalética ubicada en</span></span>
+            <span class="l"><span>los pisos y paredes del mismo</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/fondo.jpg" alt="Render del espacio de ensayo al fondo de la planta baja, con tarimas y cintas amarillas en la pared" style="left:53px;top:393px;width:1151px;height:640px">
+          <p class="regular mask" style="left:1293px;top:603px">
+            <span class="l"><span>El espacio libre al fondo de la</span></span>
+            <span class="l"><span>planta baja funciona como un</span></span>
+            <span class="l"><span>lugar de ensayo e intercambio</span></span>
+            <span class="l"><span>para todo miembro del circuito</span></span>
+            <span class="l"><span>teatral que quiera utilizarlo</span></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const W = 1920, H = 1080;
+const root = document.documentElement;
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S = 1, OX = 0, OY = 0;
+
+// Escala de los cuadros 1920x1080 + desplazamiento del letterbox
+function encajar(){
+  const vw = innerWidth, vh = innerHeight;
+  S = Math.min(vw / W, vh / H);
+  OX = (vw - W * S) / 2; OY = (vh - H * S) / 2;
+  root.style.setProperty('--s', S);
+  diagonal();
+}
+
+function punto(e, st){
+  const r = st.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+
+/* ---------- FRAME 0 · cintas ---------- */
+const hero = document.getElementById('hero');
+const capa = document.getElementById('cintas');
+const PASO = 170, MAX = 14, VIDA = 2600, ANG_MAX = 35;
+const PALABRAS = ['DESBORDE','DESBORDE','EL ACTO','DESBORDE','ENTRE'];
+const pin = '<svg width="22" height="54" viewBox="0 0 22 54" aria-hidden="true"><rect x="7" y="2" width="8" height="38" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="11" cy="46" r="5" fill="none" stroke="#000" stroke-width="1.6"/></svg>';
+let n = 0, ultimo = null;
+function cinta(x, y, ang){
+  const el = document.createElement('div');
+  el.className = 'cinta';
+  el.innerHTML = pin + '<span></span>';
+  el.lastChild.textContent = PALABRAS[n++ % PALABRAS.length];
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.transform = `translate(-50%,-50%) rotate(${ang}deg)`;
+  el.style.setProperty('--vida', VIDA + 'ms');
+  capa.appendChild(el);
+  el.addEventListener('animationend', () => el.remove());
+  while (capa.children.length > MAX) capa.firstChild.remove();
+}
+function angulo(dx, dy){
+  let a = Math.atan2(dy, dx) * 180 / Math.PI;
+  if (a > 90) a -= 180;
+  if (a < -90) a += 180;
+  return Math.max(-ANG_MAX, Math.min(ANG_MAX, Math.round(a / 15) * 15));
+}
+hero.addEventListener('pointermove', e => {
+  const p = punto(e, hero);
+  if (!ultimo) { ultimo = p; return; }
+  const dx = p.x - ultimo.x, dy = p.y - ultimo.y;
+  if (Math.hypot(dx, dy) < PASO) return;
+  cinta((p.x + ultimo.x) / 2, (p.y + ultimo.y) / 2, angulo(dx, dy));
+  ultimo = p;
+});
+hero.addEventListener('pointerleave', () => { ultimo = null; });
+if (!quieto) [[520,760,-30],[820,640,-15],[1180,700,15],[1500,620,30],[700,900,0]]
+  .forEach(([x,y,a], i) => setTimeout(() => cinta(x, y, a), 350 + i * 180));
+
+/* ---------- Texto por líneas ---------- */
+function escalonar(el, base){
+  el.querySelectorAll('.l>span').forEach((s, i) => s.style.transitionDelay = (base + i * 0.09) + 's');
+}
+escalonar(document.getElementById('citaTxt'), 0.35);
+escalonar(document.getElementById('proyTxt'), 0.05);
+
+/* ---------- Grilla fija y folio ---------- */
+const folio = document.getElementById('folio');
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const t = en.target;
+  if (t.id === 'inicio') { document.body.classList.remove('claro'); return; }
+  document.body.classList.add('claro', 'grilla');
+  if (t.dataset.folio) folio.textContent = t.dataset.folio;
+  if (t.id === 'cita') t.querySelectorAll('[data-revela]').forEach(el => el.classList.add('in'));
+}), { threshold: 0.5 });
+['inicio','cita'].forEach(id => io.observe(document.getElementById(id)));
+// el cuadro fijo es más alto: se observa su primer tramo
+const ioD = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  document.body.classList.add('claro', 'grilla');
+  folio.textContent = '/Ø2';
+}), { threshold: 0.25 });
+ioD.observe(document.querySelector('#diagonal .pin'));
+const ioM = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) folio.textContent = '/Ø3'; }), { threshold: 0.25 });
+ioM.observe(document.querySelector('#mapa .pin'));
+const ioA = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) folio.textContent = '/Ø4'; }), { threshold: 0.25 });
+ioA.observe(document.querySelector('#archivo .pin'));
+
+/* ---------- FRAME 1 · fotos sobre la cita ---------- */
+const FOTOS = [
+  { src: 'img/f6.jpg', x: 1000, y: 398, w: 350, h: 200 },
+  { src: 'img/f7.jpg', x: 180,  y: 768, w: 349, h: 236 },
+  { src: 'img/f2.jpg', x: 401,  y: 304, w: 349, h: 293 },
+  { src: 'img/f1.jpg', x: 813,  y: 621, w: 347, h: 249 },
+  { src: 'img/f9.jpg', x: 510,  y: 460, w: 350, h: 249 },
+  { src: 'img/f4.jpg', x: 1060, y: 250, w: 350, h: 197 },
+  { src: 'img/f3.jpg', x: 300,  y: 560, w: 350, h: 319 },
+  { src: 'img/f8.jpg', x: 900,  y: 800, w: 350, h: 200 },
+  { src: 'img/f5.jpg', x: 680,  y: 330, w: 350, h: 272 }
+];
+FOTOS.forEach(f => { const i = new Image(); i.src = f.src; });
+const capaFotos = document.getElementById('fotos');
+const txt = document.getElementById('citaTxt');
+const RITMO = 420;   // ms mínimos entre foto y foto (las fotos se van solas a 1 s)
+let k = 0, ultimaVez = 0;
+txt.addEventListener('pointermove', () => {
+  const ahora = performance.now();
+  if (ahora - ultimaVez < RITMO) return;
+  ultimaVez = ahora;
+  const f = FOTOS[k++ % FOTOS.length];
+  const img = document.createElement('img');
+  img.className = 'foto'; img.src = f.src; img.alt = '';
+  Object.assign(img.style, { left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px' });
+  capaFotos.appendChild(img);
+  img.addEventListener('animationend', () => img.remove());
+});
+
+/* ---------- FRAME 2 · la foto se achica con el scroll ---------- */
+const secD = document.getElementById('diagonal');
+const render = document.getElementById('render');
+const proy = document.getElementById('proyTxt');
+const pie = document.getElementById('pie');
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const mix = (a, b, t) => a + (b - a) * t;
+function diagonal(){
+  const r = secD.getBoundingClientRect();
+  const recorrido = r.height - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / recorrido));
+  const t = ease(p);
+  // Grande: entre las líneas de la grilla (bordes de la pantalla). Chico: encuadrada a la izquierda.
+  const big = { x: 52 - OX / S, y: 88 - OY / S, r: 1740 + OX / S, b: 1080 + OY / S };
+  const small = { x: 52 - OX / S, y: 273, r: 1133, b: 925 };
+  const x = mix(big.x, small.x, t), y = mix(big.y, small.y, t);
+  Object.assign(render.style, {
+    left: x + 'px', top: y + 'px',
+    width: mix(big.r, small.r, t) - x + 'px',
+    height: mix(big.b, small.b, t) - y + 'px'
+  });
+  const dentro = p > 0.55;
+  proy.classList.toggle('in', dentro);
+  pie.classList.toggle('in', dentro);
+}
+
+/* ---------- FRAME 3 · mapa ---------- */
+const PUNTOS = [["r",1366,470],["r",1219,420],["r",1354,620],["b",1539,511],["r",1335,523],["r",1447,523],["r",1244,489],["r",1180,462],["r",1371,493],["r",1426,566],["r",1308,449],["r",1293,383],["r",1281,351],["r",1264,501],["g",1049,748],["b",1484,509],["r",1303,436],["r",1262,516],["b",1163,143],["r",1256,284],["r",1563,562],["r",1366,612],["b",1604,555],["r",1256,466],["r",1205,437],["r",1236,322],["r",1172,340],["r",1490,483],["r",922,558],["r",1480,472],["r",1446,566],["r",1539,591],["r",1571,550],["r",1480,498],["r",1240,424],["r",1509,520],["b",1354,404],["r",1262,483],["r",1155,537],["r",1368,426],["r",1502,554],["r",1546,550],["r",1356,481],["r",1412,510],["r",1337,412],["r",1557,541],["r",1204,487],["r",1382,570],["r",1293,418],["r",1204,336],["r",1209,504],["r",1490,525],["r",1151,479],["r",1529,512],["r",1393,543],["r",1525,426],["r",1364,313],["b",1427,510],["r",1341,441],["r",1642,636],["r",1407,568],["r",1324,454],["g",1362,386],["r",1370,550],["r",1270,472],["r",1300,544],["r",1351,556],["r",1314,503],["r",1562,606],["r",1414,614],["r",1415,546],["r",1089,529],["b",1525,578],["r",1240,443],["r",1502,572],["r",1118,732],["r",1343,502],["r",1397,504],["r",1468,535],["r",1405,343],["r",1470,577],["r",1384,476],["r",1218,384],["r",1455,575],["r",1202,386],["r",1339,485],["r",1151,495],["r",1602,646],["b",1464,509],["r",1569,493],["r",1376,600],["r",1642,675],["r",1347,456],["r",1550,564],["r",1310,487],["r",1512,535],["r",1354,583],["r",1014,374],["r",1469,518],["r",1486,564],["r",1134,748],["r",1575,646],["r",1536,744],["g",1601,683],["r",1337,594],["r",1331,539],["r",1370,583],["r",1327,495],["r",1277,451],["r",1556,508],["b",1446,510],["r",1438,487],["r",1515,562],["r",1548,476],["r",1260,594],["r",1455,497],["r",1219,357],["r",1395,518],["r",1159,364],["r",1494,539],["r",1361,498],["g",1242,368],["r",1490,458],["b",1016,666],["r",1469,560],["r",1382,502],["r",1482,600],["r",1258,422],["r",1374,454],["r",1289,495],["r",1285,477],["r",1258,453],["b",1508,451],["r",1408,493],["r",1282,463],["r",1333,381],["r",1324,476],["g",1552,440],["g",1566,468],["r",1596,702],["r",1323,514],["r",1285,439],["r",1300,405],["r",1354,537],["r",1082,684],["r",1269,386],["r",1349,518],["r",1221,405],["r",1256,537],["r",1537,570],["r",1252,387],["r",1306,364],["r",1317,531],["r",1347,630],["r",1273,403],["b",1513,507],["r",1480,544],["r",1196,408],["r",1163,644],["r",1230,391],["r",1287,397],["r",1451,541],["r",1294,452],["r",1496,507]]; // [color, x, y] en coordenadas del cuadro
+const COL = { r: '#ff0d0d', b: '#8cafFB', g: '#30bd5c' };
+const secM = document.getElementById('mapa');
+const mapaImg = document.getElementById('mapaImg');
+const capaP = document.getElementById('puntos');
+const inv1 = document.getElementById('inv1');
+const inv2 = document.getElementById('inv2');
+const rotulo = document.getElementById('rotulo');
+const pct = document.getElementById('pct');
+escalonar(inv1, 0.1);
+const pts = PUNTOS.map(([c, x, y]) => {
+  const d = document.createElement('i');
+  d.className = 'pt ' + c;
+  d.style.background = COL[c];
+  d.style.left = (x - 800) + 'px'; d.style.top = (y - 92) + 'px';
+  capaP.appendChild(d);
+  return d;
+});
+// la segunda frase se escribe letra por letra
+const letras = [];
+inv2.querySelectorAll('.tl').forEach(tl => {
+  const walk = document.createTreeWalker(tl, NodeFilter.SHOW_TEXT);
+  const nodos = []; while (walk.nextNode()) nodos.push(walk.currentNode);
+  nodos.forEach(nd => {
+    const frag = document.createDocumentFragment();
+    [...nd.textContent].forEach(ch => {
+      const c = document.createElement('span'); c.className = 'c'; c.textContent = ch;
+      frag.appendChild(c); letras.push(c);
+    });
+    nd.replaceWith(frag);
+  });
+});
+const ESCRIBIR = 2600;  // ms que tarda la frase (y los puntos)
+let timers = [], corrida = false;
+function secuencia(){
+  if (corrida) return; corrida = true;
+  letras.forEach((c, i) => timers.push(setTimeout(() => c.classList.add('on'), i * ESCRIBIR / letras.length)));
+  pts.forEach((d, i) => timers.push(setTimeout(() => d.classList.add('on'), 80 + i * ESCRIBIR / pts.length)));
+  timers.push(setTimeout(() => inv2.classList.add('marca'), ESCRIBIR + 350));
+  timers.push(setTimeout(() => pct.classList.add('in'), ESCRIBIR + 900));
+}
+function reiniciar(){
+  if (!corrida) return; corrida = false;
+  timers.forEach(clearTimeout); timers = [];
+  letras.forEach(c => c.classList.remove('on'));
+  pts.forEach(d => d.classList.remove('on'));
+  secM.classList.add('sin-anim');
+  inv2.classList.remove('marca'); pct.classList.remove('in');
+  requestAnimationFrame(() => requestAnimationFrame(() => secM.classList.remove('sin-anim')));
+}
+function mapa(){
+  const r = secM.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  mapaImg.style.transform = `translateY(${mix(1000, 0, ease(p))}px)`;
+  mapaImg.style.opacity = Math.min(1, p * 2.5);
+  rotulo.style.opacity = Math.max(0, 1 - p * 2.5);
+  if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5) inv1.classList.add('in');
+  if (p > 0.8) secuencia();
+  else if (p < 0.5) reiniciar();
+}
+addEventListener('scroll', mapa, { passive: true });
+mapa();
+
+/* ---------- FRAME 4 · archivo ---------- */
+const secA = document.getElementById('archivo');
+const track = document.getElementById('track');
+const dato = document.getElementById('dato');
+const lineaVis = document.getElementById('lineaVis');
+const lineaMask = document.getElementById('lineaMask');
+const pregunta = document.getElementById('pregunta');
+const sino = document.getElementById('sinoguarda');
+const afiches = [...secA.querySelectorAll('.af')];
+const marcados = afiches.filter(a => a.hasAttribute('data-marca'));
+const resto = afiches.filter(a => !a.hasAttribute('data-marca'));
+escalonar(dato, 0.1); escalonar(pregunta, 0.1); escalonar(sino, 0.1);
+const PAUSA = 2000, CADA = 500, APARECE = 220;   // aparecen cada 0,22 s, se van cada 0,5 s   // 2 s solo texto; un afiche cada 0,5 s
+let estadoA = 'nada', tA = [];
+// Línea diagonal + desplazamiento lateral: una sola línea que cruza las dos pantallas
+const DUR = 2600;            // ms del gesto completo
+let tl = 0, objetivo = 0, raf = 0, prev = 0, mov = 0;
+const suave = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+function pintarLateral(){
+  const vw = innerWidth;
+  const ax = OX + 1170 * S, ay = OY + 1080 * S;          // arranca abajo, en la pantalla roja
+  const bx = vw + OX + 95 * S, by = OY + 233 * S;        // termina junto al "¿" en la blanca
+  const L = Math.hypot(bx - ax, by - ay);
+  for (const ln of [lineaVis, lineaMask]) {
+    ln.setAttribute('x1', ax); ln.setAttribute('y1', ay);
+    ln.setAttribute('x2', bx); ln.setAttribute('y2', by);
+  }
+  lineaMask.setAttribute('stroke-dasharray', L);
+  lineaMask.setAttribute('stroke-dashoffset', L * (1 - tl));
+  mov = suave(clamp((tl - 0.28) / 0.72));
+  track.style.transform = `translateX(${-mov * vw}px)`;
+}
+function paso(now){
+  const dt = now - prev; prev = now;
+  const dir = Math.sign(objetivo - tl);
+  if (dir) tl = dir > 0 ? Math.min(objetivo, tl + dt / DUR) : Math.max(objetivo, tl - dt / DUR * 1.6);
+  pintarLateral();
+  const r = secA.getBoundingClientRect();
+  if (r.top <= innerHeight * 0.5 && r.bottom > innerHeight * 0.5) document.body.classList.toggle('rojo', mov < 0.5);
+  raf = tl === objetivo ? 0 : requestAnimationFrame(paso);
+}
+const clamp = v => Math.min(1, Math.max(0, v));
+function irA(estado){
+  if (estado === estadoA) return;
+  tA.forEach(clearTimeout); tA = [];
+  const antes = estadoA; estadoA = estado;
+  secA.classList.toggle('sinlinea', estado === 'guarda');
+  if (estado === 'nada') {
+    afiches.forEach(a => a.classList.remove('on'));
+    pregunta.classList.remove('in','out'); sino.classList.remove('in');
+  }
+  if (estado === 'pregunta') {
+    const llegada = antes === 'nada' ? (1 - tl) * DUR + 150 : 0;   // esperar a que termine el scroll lateral
+    afiches.forEach(a => a.classList.remove('on'));
+    sino.classList.remove('in'); pregunta.classList.remove('out');
+    tA.push(setTimeout(() => pregunta.classList.add('in'), llegada));
+    afiches.forEach((a, i) => tA.push(setTimeout(() => a.classList.add('on'), llegada + PAUSA + i * APARECE)));
+  }
+  if (estado === 'guarda') {
+    pregunta.classList.add('out'); sino.classList.add('in');
+    const m = marcados.filter(a => a.classList.contains('on'));
+    m.forEach((a, i) => tA.push(setTimeout(() => a.classList.remove('on'), i * CADA)));
+    const inicioResto = m.length * CADA + 1000;
+    resto.filter(a => a.classList.contains('on'))
+      .forEach((a, i) => tA.push(setTimeout(() => a.classList.remove('on'), inicioResto + i * CADA)));
+  }
+}
+function archivo(){
+  const r = secA.getBoundingClientRect(), vh = innerHeight;
+  const y = -r.top;
+  const p1 = clamp(y / vh), p2 = clamp((y - vh) / vh);
+  const activo = r.top <= vh * 0.5 && r.bottom > vh * 0.5;
+  if (r.top < vh * 0.5) dato.classList.add('in');
+  objetivo = (activo || r.top < 0) && p1 > 0.5 ? 1 : 0;
+  if (!raf) { prev = performance.now(); raf = requestAnimationFrame(paso); }
+  if (!activo) document.body.classList.remove('rojo');
+  else document.body.classList.toggle('rojo', mov < 0.5);
+  irA(p2 > 0.6 ? 'guarda' : p1 > 0.8 ? 'pregunta' : 'nada');
+}
+addEventListener('scroll', archivo, { passive: true });
+addEventListener('resize', pintarLateral);
+archivo();
+
+/* ---------- FRAME 5 · oportunidad ---------- */
+const secO = document.getElementById('opor');
+const lienzo = document.getElementById('lienzo');
+const opIn = ['opRot','opTxt1','op1'].map(id => document.getElementById(id));
+const opIn2 = ['opLinea','op2','opTxt2'].map(id => document.getElementById(id));
+escalonar(opIn[1], 0.15); escalonar(opIn2[2], 0.35);
+function oportunidad(){
+  const r = secO.getBoundingClientRect(), vh = innerHeight;
+  const p = clamp(-r.top / (r.height - vh));
+  lienzo.style.transform = `translateY(${-412 * p}px)`;
+  if (r.top < vh * 0.5 && r.bottom > vh * 0.5) opIn.forEach(el => el.classList.add('in'));
+  opIn2.forEach(el => el.classList.toggle('in', p > 0.5));
+}
+addEventListener('scroll', oportunidad, { passive: true });
+oportunidad();
+
+/* ---------- FRAME 6 · propuesta ---------- */
+const secP = document.getElementById('prop');
+const propTxt = document.getElementById('propTxt');
+escalonar(propTxt, 0.1);
+let tProp = 0;
+function propuesta(){
+  const r = secP.getBoundingClientRect(), vh = innerHeight;
+  const dentro = r.top < vh * 0.4 && r.bottom > vh * 0.6;
+  if (dentro && !propTxt.classList.contains('in')) {
+    propTxt.classList.add('in');
+    tProp = setTimeout(() => propTxt.classList.add('marca'), 1700);
+  }
+  if (!dentro && (r.top > vh * 0.9 || r.bottom < vh * 0.1)) {
+    clearTimeout(tProp); propTxt.classList.remove('in', 'marca');
+  }
+}
+addEventListener('scroll', propuesta, { passive: true });
+propuesta();
+
+/* ---------- FRAME 7 · Espacio Diagonal ---------- */
+const secE = document.getElementById('espd');
+const espEls = ['cintaAm','cEsp','cDia','espTxt','dib1'].map(id => document.getElementById(id));
+escalonar(espEls[3], 0.6);
+function espacio(){
+  const r = secE.getBoundingClientRect(), vh = innerHeight;
+  const dentro = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+  if (dentro) espEls.forEach(el => el.classList.add('in'));
+  else if (r.top > vh * 0.95 || r.bottom < vh * 0.05) espEls.forEach(el => el.classList.remove('in'));
+}
+addEventListener('scroll', espacio, { passive: true });
+espacio();
+
+/* ---------- FRAME 8 · Foyer + renders: el scroll vertical mueve la pista hacia el costado ---------- */
+const secF = document.getElementById('foyer');
+const track5 = document.getElementById('track5');
+const paneles = [...secF.querySelectorAll('[data-panel]')];
+paneles.forEach(pn => pn.querySelectorAll('.mask').forEach(m => escalonar(m, 0.45)));
+function foyer(){
+  const r = secF.getBoundingClientRect(), vh = innerHeight;
+  const n = paneles.length - 1;
+  const p = clamp(-r.top / (r.height - vh));
+  track5.style.transform = `translateX(${-p * n * 100}vw)`;
+  const activo = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+  paneles.forEach((pn, i) => {
+    const visible = activo && Math.abs(p * n - i) < 0.45;
+    pn.querySelectorAll('.mask, .fade, .foyer-caja, .dibujo, .render').forEach(el => {
+      if (visible) el.classList.add('in');
+      else if (!activo || Math.abs(p * n - i) > 0.98) el.classList.remove('in');
+    });
+  });
+}
+addEventListener('scroll', foyer, { passive: true });
+foyer();
+addEventListener('scroll', diagonal, { passive: true });
+addEventListener('resize', encajar);
+encajar();
+
+/* ---------- Un paso por gesto: cada scroll avanza exactamente un cuadro ---------- */
+const heroSec = document.getElementById('inicio');
+function marco(){
+  // la grilla se muestra en cuanto se sale del inicio (también si la página carga más abajo)
+  const fuera = heroSec.getBoundingClientRect().bottom < innerHeight * 0.5;
+  document.body.classList.toggle('claro', fuera);
+  if (fuera) document.body.classList.add('grilla');
+  const mid = innerHeight / 2;
+  for (const sec of document.querySelectorAll('[data-folio]')) {
+    const r = sec.getBoundingClientRect();
+    if (r.top <= mid && r.bottom > mid) { folio.textContent = sec.dataset.folio; break; }
+  }
+}
+addEventListener('scroll', marco, { passive: true });
+function paradas(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const ys = [...document.querySelectorAll('.frame, .snap')]
+    .filter(el => !(el.classList.contains('frame') && el.querySelector('.snap')))
+    .map(el => Math.min(max, Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY))));
+  return [...new Set(ys)].sort((a, b) => a - b);
+}
+let bloqueado = false, ultimoGesto = 0, anim = 0;
+function cercana(ps){
+  let i = 0, d = Infinity;
+  ps.forEach((y, k) => { const dd = Math.abs(y - scrollY); if (dd < d) { d = dd; i = k; } });
+  return i;
+}
+const deslizar = t => 1 - Math.pow(1 - t, 3);   // responde al instante y frena suave
+function irHasta(y, ms = 1050){
+  cancelAnimationFrame(anim);
+  const y0 = scrollY, t0 = performance.now();
+  bloqueado = true;
+  const f = now => {
+    const t = Math.min(1, (now - t0) / ms);
+    scrollTo(0, y0 + (y - y0) * deslizar(t));
+    if (t < 1) { anim = requestAnimationFrame(f); return; }
+    // se libera cuando termina el movimiento y el gesto (inercia del trackpad) se calmó
+    const espera = () => (performance.now() - ultimoGesto > 250 || performance.now() - t0 > ms + 3000)
+      ? (bloqueado = false) : setTimeout(espera, 60);
+    espera();
+  };
+  anim = requestAnimationFrame(f);
+}
+function avanzar(dir){
+  const ps = paradas();
+  const i = cercana(ps);
+  let j = i;
+  if (dir > 0) j = ps[i] > scrollY + 4 ? i : i + 1;
+  else j = ps[i] < scrollY - 4 ? i : i - 1;
+  j = Math.min(ps.length - 1, Math.max(0, j));
+  irHasta(ps[j]);
+}
+addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  e.preventDefault();
+  if (Math.abs(e.deltaY) < 2) return;
+  ultimoGesto = performance.now();
+  if (!bloqueado) avanzar(Math.sign(e.deltaY));
+}, { passive: false });
+addEventListener('keydown', e => {
+  const abajo = ['ArrowDown','PageDown',' '].includes(e.key), arriba = ['ArrowUp','PageUp'].includes(e.key);
+  if (!abajo && !arriba) return;
+  e.preventDefault();
+  if (!bloqueado) avanzar(abajo ? 1 : -1);
+});
+// táctil o barra de scroll: al soltar, se acomoda en la parada más cercana
+let quieto2 = 0;
+addEventListener('scroll', () => {
+  if (bloqueado) return;
+  clearTimeout(quieto2);
+  quieto2 = setTimeout(() => { if (!bloqueado) { const ps = paradas(); const y = ps[cercana(ps)]; if (Math.abs(y - scrollY) > 2) irHasta(y, 450); } }, 220);
+}, { passive: true });
+marco();
+}
+</script>
+</body>
+</html>
