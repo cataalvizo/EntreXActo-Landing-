@@ -16,9 +16,38 @@
 html{height:100%;overflow-y:scroll;scrollbar-width:none;overscroll-behavior:none}
 html::-webkit-scrollbar{display:none}
 body{margin:0;font-family:"Manifont Grotesk",sans-serif;color:#000;background:#fff}
+h1,h2,h3{font-weight:400}
 .frame{position:relative;height:100vh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;transform:translate(-50%,-50%) scale(var(--s))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* índice lateral */
+.indice.oculto{opacity:0;pointer-events:none}
+.indice{position:fixed;right:calc(90px*var(--s) - 7px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:2px;transition:opacity .4s ease}
+.indice button{position:relative;width:14px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+.indice button::before{content:"";position:absolute;left:3px;top:6px;width:8px;height:8px;border-radius:50%;border:1px solid #000;box-sizing:border-box;transition:background .3s,transform .3s}
+.indice button.on::before{background:#000;transform:scale(1.25)}
+.indice button:hover::before{background:#000}
+.indice .et{position:absolute;right:22px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-size:15px;font-style:italic;background:#fff;padding:2px 7px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.indice.sobre-rojo .et{background:#000;color:#fff}
+.indice button:hover .et,.indice button:focus-visible .et{opacity:1;transform:translate(0,-50%)}
+.indice button:focus-visible{outline:1px solid #000;outline-offset:2px}
+@media (max-width:700px){.indice{display:none}}
+
+/* Tras bambalinas · fichas en fila */
+#tras .kf{position:absolute;left:0;top:150px;width:530px;margin:0;opacity:0;transform:translateX(2050px);transition:transform 1s cubic-bezier(.22,.8,.2,1),opacity .45s ease}
+#tras .kf img{display:block;width:530px;height:718px}
+#tras .kf figcaption{position:static;margin-top:22px;font-size:30px;line-height:1.1;opacity:0;transition:opacity .5s ease .45s}
+#tras .kf[data-k="1"]{opacity:1;transform:translateX(80px)}
+#tras[data-f="1"] .kf[data-k="1"],#tras[data-f="2"] .kf[data-k="1"]{transform:translateX(70px)}
+#tras .kf[data-k="1"] figcaption{opacity:1}
+#tras[data-f="1"] .kf[data-k="2"],#tras[data-f="2"] .kf[data-k="2"]{opacity:1;transform:translateX(624px)}
+#tras[data-f="2"] .kf[data-k="3"]{opacity:1;transform:translateX(1178px)}
+#tras[data-f="1"] .kf[data-k="2"] figcaption,#tras[data-f="2"] .kf figcaption{opacity:1}
+#tras .kt{transition:opacity .45s ease,transform 1s cubic-bezier(.22,.8,.2,1)}
+#tras[data-f="1"] .kt,#tras[data-f="2"] .kt{opacity:0;transform:translateX(-60px)}
+.panel-anim video{position:absolute;left:54px;top:88px;width:1684px;height:947px;display:block;object-fit:cover;background:#31bd59}
+.frase-roja{font-size:98px!important;line-height:104px!important;letter-spacing:-.025em}
 </style>
 </head>
 <body>
@@ -232,12 +261,13 @@ body.grilla .ch{opacity:1}
 
 <!-- ============ FRAME 4 · ARCHIVO (rojo → línea diagonal → scroll lateral → afiches) ============ -->
 <style>
-#archivo{height:300vh;overflow:visible;scroll-snap-align:none}
+#archivo{height:200vh;overflow:visible;scroll-snap-align:none}
 #archivo .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
 #archivo .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .track{position:absolute;top:0;left:0;height:100%;width:200vw;display:flex;will-change:transform}
 .panel{position:relative;flex:none;width:100vw;height:100%;overflow:hidden}
-.dato{position:absolute;left:90px;top:700px;margin:0;font-weight:400;font-size:112px;line-height:115px;letter-spacing:-.01em;white-space:nowrap}
+.num-grande{font-size:2em;line-height:.95;letter-spacing:-.03em}
+.dato{position:absolute;left:90px;top:575px;margin:0;font-weight:400;font-size:112px;line-height:115px;letter-spacing:-.01em;white-space:nowrap}
 #linea{position:absolute;left:0;top:0;width:200vw;height:100%;pointer-events:none;z-index:3;overflow:visible;transition:opacity .6s}
 #archivo.sinlinea #linea{opacity:0}
 .grande{position:absolute;margin:0;font-style:italic;font-weight:400;font-size:110px;line-height:115px;letter-spacing:-.02em;white-space:nowrap;z-index:1}
@@ -248,7 +278,6 @@ body.grilla .ch{opacity:1}
 <section class="frame" id="archivo" data-folio="/Ø4">
   <div class="snap" style="top:0"></div>
   <div class="snap" style="top:100vh"></div>
-  <div class="snap" style="top:200vh"></div>
   <div class="pin">
     <div class="track" id="track">
       <svg id="linea" aria-hidden="true">
@@ -259,7 +288,7 @@ body.grilla .ch{opacity:1}
         <div class="stage">
           <h2 class="dato mask" id="dato">
             <span class="l"><span>En 2<span class="cero">0</span>26, se realizaron</span></span>
-            <span class="l"><span>5.5<span class="cero">0</span>5 espectaculos</span></span>
+            <span class="l"><span><span class="num-grande">5.5<span class="cero">0</span>5</span> espectaculos</span></span>
             <span class="l"><span>independientes en CABA</span></span>
           </h2>
         </div>
@@ -357,12 +386,397 @@ body.grilla .ch{opacity:1}
   </div>
 </section>
 
+<!-- ============ FRAME 7 · ESPACIO DIAGONAL ============ -->
+<style>
+.v-sec{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--linea);z-index:2;pointer-events:none}
+.h-sec{position:absolute;left:0;right:0;top:calc(50% + (1034px - 540px)*var(--s));border-top:1px solid #333;z-index:2;pointer-events:none}
+#espd .stage{overflow:visible}
+.cinta-am{position:absolute;left:-260px;top:132px;width:2500px;height:96px;background:#fbff66;border-top:1.5px dotted #000;border-bottom:1.5px dotted #000;transform:rotate(-6.7deg);overflow:hidden;z-index:3;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.65,0,.25,1)}
+.cinta-am.in{clip-path:inset(0 0 0 0)}
+.cinta-am .rueda{display:flex;align-items:center;gap:34px;height:100%;width:max-content;animation:rueda 38s linear infinite;font-style:italic;font-size:40px;letter-spacing:-.02em;white-space:nowrap;padding-left:34px}
+.cinta-am .sep{flex:none}
+@keyframes rueda{to{transform:translateX(-33.333%)}}
+.caja{position:absolute;margin:0;padding:6px 18px 8px;border:1px dashed #000;font-size:76px;line-height:1;letter-spacing:-.01em;opacity:0;transition:opacity .35s,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.caja.in{opacity:1}
+#cEsp{left:108px;top:430px;transform:rotate(-9deg) scale(.6)}
+#cEsp.in{transform:rotate(-9deg)}
+#cDia{left:296px;top:512px;transform:rotate(8deg) scale(.6);transition-delay:0s,.15s}
+#cDia.in{transform:rotate(8deg)}
+.chica{position:absolute;margin:0;font-style:italic;font-weight:400;font-size:34px;line-height:35px;letter-spacing:-.02em;white-space:nowrap}
+.regular{position:absolute;margin:0;font-weight:400;font-size:32px;line-height:35px;letter-spacing:-.01em;white-space:nowrap}
+.dibujo{position:absolute;display:block;mix-blend-mode:multiply;opacity:0;translate:0 30px;transition:opacity 1s ease .3s,translate 1.2s cubic-bezier(.2,.7,.2,1) .3s}
+.dibujo.in{opacity:1;translate:0 0}
+</style>
+<section class="frame" id="espd" data-folio="/Ø7">
+  <div class="v-sec" style="left:calc(50% + (790px - 960px)*var(--s))"></div>
+  <div class="h-sec"></div>
+  <div class="stage">
+    <div class="cinta-am" id="cintaAm" aria-label="(Entre X Acto) ¿Cómo se archiva lo efímero?"><div class="rueda" aria-hidden="true"><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo se archiva lo efímero?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo se archiva lo efímero?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo se archiva lo efímero?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg></div></div>
+    <h2 style="margin:0">
+      <span class="caja" id="cEsp">Espacio</span>
+      <span class="caja" id="cDia">Diagonal</span>
+    </h2>
+    <p class="chica mask" id="espTxt" style="left:125px;top:735px">
+      <span class="l"><span>Diagonal es la materialización</span></span>
+      <span class="l"><span>del archivo y la</span></span>
+      <span class="l"><span>representación de la</span></span>
+      <span class="l"><span>experiencia efímera del teatro</span></span>
+    </p>
+    <video class="dibujo" id="dib1" src="video/giro-circulacion.mp4" autoplay muted loop playsinline preload="auto" aria-label="Axonometría explotada del edificio girando, mostrando la circulación entre los pisos" style="left:919px;top:290px;width:692px;height:720px;object-fit:contain"></video>
+  </div>
+</section>
+
+<!-- ============ FRAME 8 · FOYER + RENDERS (scroll lateral) ============ -->
+<style>
+#foyer{height:100vh;overflow:hidden;position:relative;z-index:21}
+#foyer .snap{position:absolute;left:0;width:1px;height:1px}
+#foyer .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.track5{position:absolute;top:0;left:0;height:100%;width:500vw;display:flex;will-change:transform}
+.pb{position:absolute;left:146px;top:378px;margin:0;font-size:52px;line-height:1;transform:rotate(-8deg)}
+.foyer-caja{font-weight:400;position:absolute;left:150px;top:438px;width:285px;height:108px;background:#fbff66;border:1px dashed #000;transform:rotate(-8deg);display:flex;align-items:center;padding-left:40px;font-size:72px;margin:0;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.65,0,.25,1) .2s}
+.foyer-caja.in{clip-path:inset(0 0 0 0)}
+.render{position:absolute;display:block;object-fit:cover}
+.quieto .mask .l>span{transform:none;opacity:1;transition:none}
+</style>
+<section class="frame" id="foyer" data-folio="/Ø8">
+  <div class="pin">
+    <div class="track5" id="track5">
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (790px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <p class="pb fade">(PB)</p>
+          <h2 class="foyer-caja">Foyer</h2>
+          <p class="regular mask" style="left:173px;top:603px">
+            <span class="l"><span>Este piso incluye un espacio</span></span>
+            <span class="l"><span>libre para ensayos, al igual que</span></span>
+            <span class="l"><span>las escaleras que conducen al</span></span>
+            <span class="l"><span>entrepiso y primer subsuelo,</span></span>
+            <span class="l"><span>donde se haya el archivo</span></span>
+          </p>
+          <img class="dibujo" src="img/planos/p0-0.jpg" alt="Axonometría de la planta baja: fachada con andamios, acceso, parrillas de luces y tarimas modulares" style="left:815px;top:278px;width:900px;height:604px">
+        </div>
+      </div>
+      <div class="panel quieto" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/fachada.jpg" alt="Render de la fachada con la marquesina de andamios rojos" style="left:55px;top:244px;width:1150px;height:790px">
+          <p class="regular mask" style="left:1293px;top:603px">
+            <span class="l"><span>La fachada cuenta con una</span></span>
+            <span class="l"><span>marquesina que funciona para</span></span>
+            <span class="l"><span>exteriorizar y acercar el teatro</span></span>
+            <span class="l"><span>independiente a la calle, al</span></span>
+            <span class="l"><span>igual que para comunicar las</span></span>
+            <span class="l"><span>actividades que suceden</span></span>
+            <span class="l"><span>dentro del Espacio Diagonal</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="panel quieto" data-panel>
+        <div class="v-sec" style="left:calc(50% + (805px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/marquesina.jpg" alt="Render de la marquesina vista desde abajo y el acceso a la planta baja" style="left:53px;top:90px;width:752px;height:940px">
+          <p class="regular mask" style="left:894px;top:603px">
+            <span class="l"><span>La marquesina sobresale del</span></span>
+            <span class="l"><span>edificio siguiendo las lógicas</span></span>
+            <span class="l"><span>constructivas de la circulación.</span></span>
+            <span class="l"><span>Busca llamar la atención de los</span></span>
+            <span class="l"><span>peatones al igual que los</span></span>
+            <span class="l"><span>carteles de los teatros</span></span>
+            <span class="l"><span>comerciales en Av Corrientes</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="panel quieto" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/acceso.jpg" alt="Render de la planta libre de acceso con señalética amarilla y verde en piso y paredes" style="left:53px;top:320px;width:1151px;height:714px">
+          <p class="regular mask" style="left:1293px;top:603px">
+            <span class="l"><span>La planta libre de acceso al</span></span>
+            <span class="l"><span>espacio invita a los peatones a</span></span>
+            <span class="l"><span>entrar en el edificio, guiados</span></span>
+            <span class="l"><span>por la señalética ubicada en</span></span>
+            <span class="l"><span>los pisos y paredes del mismo</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="panel quieto" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/diag/fondo.jpg" alt="Render del espacio de ensayo al fondo de la planta baja, con tarimas y cintas amarillas en la pared" style="left:53px;top:393px;width:1151px;height:640px">
+          <p class="regular mask" style="left:1293px;top:603px">
+            <span class="l"><span>El espacio libre al fondo de la</span></span>
+            <span class="l"><span>planta baja funciona como un</span></span>
+            <span class="l"><span>lugar de ensayo e intercambio</span></span>
+            <span class="l"><span>para todo miembro del circuito</span></span>
+            <span class="l"><span>teatral que quiera utilizarlo</span></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 9 · TRAS BAMBALINAS (fijo + lateral) ============ -->
+<style>
+#tras,.seq{height:100vh;overflow:hidden;position:relative;z-index:21}
+#tras .pin,.seq .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.track6{position:absolute;top:0;left:0;height:100%;width:600vw;display:flex;will-change:transform}
+.ss1{position:absolute;left:118px;top:270px;margin:0;font-size:56px;line-height:1;transform:rotate(-18deg);transform-origin:left bottom}
+.rojo-caja{position:absolute;margin:0;height:96px;display:flex;align-items:center;padding-left:40px;background:#ff1a0a;border:1px dotted #000;font-size:74px;font-weight:400;line-height:1;white-space:nowrap}
+.capa{position:absolute;inset:0;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.capa.on{opacity:1}
+.ficha{position:absolute;display:block}
+/* fichas de Tras Bambalinas: más grandes, más rectas y entran con movimiento */
+.ficha-mov{transform-origin:0 0;transform:translate(-30px,120px) rotate(14deg) scale(1.1);opacity:0;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.capa.on .ficha-mov{transform:translate(0,-18px) rotate(6deg) scale(1.18);opacity:1}
+</style>
+<section class="frame" id="tras" data-folio="/Ø9">
+  <div class="pin">
+    <div class="track6" id="track6">
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (790px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <p class="ss1">(SS1)</p>
+          <h2 class="rojo-caja" style="left:237px;top:385px;transform:translate(-50%,-50%) rotate(-19deg);width:200px">Tras</h2>
+          <h2 class="rojo-caja" style="left:509px;top:477px;transform:translate(-50%,-50%) rotate(12.5deg);width:445px;padding-left:44px">Bambalinas</h2>
+          <div class="capa on" data-p="0" data-s="0"><img class="dibujo in" src="img/planos/p1-1.jpg" alt="Axonometría del primer subsuelo con el entrepiso y la escalera resaltados en rojo" style="left:840px;top:209px;width:860px;height:622px"><p class="regular" style="left:173px;top:603px">El primer subsuelo está<br>dedicado al archivo físico del<br>teatro independiente, que los<br>visitantes pueden observar<br>desde una posición elevada si<br>se encuentran en el entrepiso</p></div>
+          <div class="capa" data-p="0" data-s="1"><img class="dibujo in" src="img/planos/p1-3.jpg" alt="Axonometría del primer subsuelo con el espacio de consulta resaltado en rojo" style="left:840px;top:209px;width:860px;height:622px"><p class="regular" style="left:173px;top:673px">También cuenta con un sector con<br>pantallas para que los visitantes<br>puedan consultar el archivo de<br>con mayor profundidad</p></div>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss1/f3.jpg" alt="Render del archivo: entrepiso con barandas y escalera roja, estanterías a los lados" style="left:56px;top:394px;width:1148px;height:641px">
+<p class="chica" style="left:1251px;top:605px">El archivo esta dividido en sectores<br>según el material que se encuentra<br>archivado en cada sector</p>
+<p class="chica" style="left:1251px;top:723px">Estos estan delimitados por la<br>señalética que se encuentra<br>paralela al piso, adherida a los<br>dispositivos de guardado</p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (805px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss1/f4.jpg" alt="Render de las escaleras rojas suspendidas que conectan los balcones del archivo" style="left:56px;top:95px;width:747px;height:935px">
+<p class="chica" style="left:895px;top:605px">Los visitantes pueden recorrer el<br>espacio y observar el archivo<br>desde los balcones del entrepiso</p>
+<p class="chica" style="left:895px;top:723px">El recorrido esta delimitado por<br>la circulacion (escaleras rojas) y<br>la señalética del espacio</p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="h-sec"></div>
+        <div class="stage">
+<p class="chica kt" style="left:640px;top:190px">El archivo cuenta con distintos<br>dispositivos según el material que<br>guardan (técnico, físico o audiovisual)</p>
+<figure class="kf" data-k="1"><img src="img/ss1/k1.jpg" alt="Ficha técnica roja: estantería, archivero de material visual, acero y chapa" width="530" height="718"><figcaption class="chica">(Material técnico y audiovisual)</figcaption></figure>
+<figure class="kf" data-k="2"><img src="img/ss1/k2.jpg" alt="Ficha técnica roja: almacenamiento vertical, archivero de material de indumentaria, acero y rejilla" width="530" height="718"><figcaption class="chica">(Material de indumentaria)</figcaption></figure>
+<figure class="kf" data-k="3"><img src="img/ss1/k3.jpg" alt="Ficha técnica roja: almacenamiento vertical, archivero de material visual, acero y rejilla" width="530" height="718"><figcaption class="chica">(Material gráfico)</figcaption></figure>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (805px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss1/f9.jpg" alt="Render del área de consulta digital con estructura de andamio y una pantalla" style="left:60px;top:100px;width:740px;height:930px">
+<p class="chica" style="left:895px;top:605px">El espacio cuenta con un área de<br>consullta digital para que los<br>visitantes puedan informarse<br>sobre el material que se<br>encuentra archivado en el espacio</p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss1/f10.jpg" alt="Render del sector de consulta con pantallas montadas en andamios" style="left:60px;top:392px;width:1138px;height:636px">
+<img class="ficha" src="img/ss1/c10.png" alt="Ficha técnica roja de la estación de consulta" style="left:721px;top:63px;width:542px;height:694px">
+<p class="chica" style="left:1253px;top:605px">El sector de consulta cuenta con<br>unas pantallas que le permiten al<br>visitante ver el material del archivo<br>y su información particular, al igual<br>que ver dónde se encuentran<br>guardados en el archivo</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 10 · ACTO I (fijo + lateral) ============ -->
+<section class="frame seq" id="acto" data-folio="/1Ø">
+  <div class="pin">
+    <div class="track6" id="track7" style="width:700vw">
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (790px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <p class="ss1" style="top:348px;transform:rotate(-15deg)">(SS2)</p>
+          <h2 class="rojo-caja" style="left:292px;top:480px;transform:translate(-50%,-50%) rotate(-8deg);width:285px;padding-left:46px;background:#2dbd5a;font-size:78px">Acto I</h2>
+          <div class="capa on" data-p="0" data-s="0"><img class="dibujo in" src="img/planos/p2-0.jpg" alt="Axonometría del segundo subsuelo con las rampas de circulación" style="left:835px;top:330px;width:851px;height:500px"><p class="regular" style="left:173px;top:637px">El segundo subsuelo está dedicado<br>al primer piso de la muestra y<br>exposición del material del teatro<br>independiente</p></div>
+          <div class="capa" data-p="0" data-s="1"><img class="dibujo in" src="img/planos/p2-1.jpg" alt="Axonometría del segundo subsuelo con el espacio de exhibición resaltado en verde" style="left:835px;top:330px;width:851px;height:500px"><p class="regular" style="left:173px;top:607px">Los dispositivos de exhibición se<br>despliegan por todo el espacio,<br>generando un recorrido inmersivo y<br>desconfigurado, siguiendo la lógica de<br>una experiencia que se vuelve cada<br>vez mas envolvente a medida que el<br>visitante se adentra en el recorrido</p></div>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss2/f3.jpg" alt="Render del primer piso de exposición con módulos de andamio y piezas de utilería" style="left:58px;top:155px;width:1132px;height:875px"><p class="chica" style="left:1251px;top:605px">En el primer piso de exposición<br>se exhibe el material fisico<br>relacionado a cada ciclo<br>tematico expuesto en el espacio</p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss2/f4.jpg" alt="Render de visitantes recorriendo los módulos expositivos de chapa y andamio" style="left:63px;top:410px;width:1136px;height:622px"><p class="chica" style="left:1251px;top:605px">El material de los módulos<br>expositivos reflejan la materialidad<br>y construcción de la utileria y<br>maqueteria del circuito teatral</p><p class="chica" style="left:1251px;top:758px">Ademas, genera superficies<br>neutras para la exposición del<br>material archivistico</p>
+        </div>
+      </div>
+      <div class="panel panel-anim" data-panel>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <video id="animActo" src="video/animacion-acto1.mp4" muted loop playsinline preload="auto" aria-label="Animación del armado de los dispositivos de exhibición con andamios"></video>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (767px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss2/f9.jpg" alt="Detalle de la roseta roja del andamio multidireccional" style="left:94px;top:123px;width:639px;height:902px"><div class="capa on" data-p="4" data-s="0"><img class="ficha" src="img/ss2/c9.png" alt="Ficha técnica azul de un dispositivo de exhibición" style="left:0px;top:0px;width:161px;height:318px"></div><div class="capa" data-p="4" data-s="1"><img class="ficha" src="img/ss2/c10.png" alt="Ficha técnica azul de un dispositivo de exhibición" style="left:0px;top:83px;width:500px;height:475px"></div><p class="chica" style="left:837px;top:605px">La estructura usa un sistema multidireccional<br>de andamio con roseta (cada pie vertical<br>tiene rosetas soldadas cada 50 cm)</p><p class="chica" style="left:837px;top:723px">Cada roseta acepta hasta 8 conexiones en<br>distintos ángulos, y eso permite que los<br>módulos compartan pies y crezcan en<br>cualquier dirección</p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (767px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss2/f11.jpg" alt="Detalle de la placa base roja del andamio apoyada en el piso" style="left:60px;top:100px;width:691px;height:925px"><div class="capa on" data-p="5" data-s="0"><img class="ficha" src="img/ss2/c11.png" alt="Ficha técnica azul de un dispositivo de exhibición" style="left:0px;top:14px;width:137px;height:275px"><p class="chica" style="left:837px;top:605px">La placa se apoya directo sobre el piso y<br>reparte el peso. El andamio arranca desde un<br>iniciador, una pieza corta con roseta y una<br>placa base de 15 × 15 cm</p><p class="chica" style="left:837px;top:758px">Sobre el iniciador encastran los pies<br>verticales y los primeros largueros, que<br>forman la base de toda la estructura</p></div><div class="capa" data-p="5" data-s="1"><img class="ficha" src="img/ss2/c12.png" alt="Ficha técnica azul de un dispositivo de exhibición" style="left:11px;top:181px;width:596px;height:319px"><p class="chica" style="left:837px;top:605px">La placa se apoya directo sobre el piso<br>y reparte el peso. El andamio arranca<br>desde un iniciador, una pieza corta con<br>roseta y una placa base de 15 × 15 cm</p><p class="chica" style="left:837px;top:758px">Sobre el iniciador encastran los pies<br>verticales y los primeros largueros, que<br>forman la base de toda la estructura</p></div>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1207px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+<img class="render" src="img/ss2/f13.jpg" alt="Render de la exposición vista desde la entrada, con barandas rojas y módulos de andamio" style="left:74px;top:393px;width:1126px;height:634px"><p class="chica" style="left:1251px;top:605px">El visitante puede recorrer la<br>exposición libremente, consultando<br>el material de cerca y explorando la<br>exhibición de las piezas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 11 · ACTO II (SS3): fijo + lateral ============ -->
+<style>
+.azul-caja{background:#8caffb!important}
+#video .stage,#cierreTxt .stage{overflow:visible}
+#video{z-index:21}
+#video .cinta-am{top:104px}
+.cruz{position:absolute;z-index:3;transform:translate(-50%,-50%)}
+.pantalla{position:absolute;left:368px;top:313px;width:1060px;height:596px;background:#111;overflow:hidden;opacity:0;transition:opacity 1s ease .4s}
+.pantalla.in{opacity:1}
+.pantalla video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pantalla .aviso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-style:italic;font-size:30px;color:#8a8a8a;letter-spacing:-.01em}
+.pantalla.con-video .aviso{display:none}
+.sonido{position:absolute;left:1428px;top:936px;transform:translateX(-100%);margin:0;padding:4px 0;border:0;background:none;font:inherit;font-style:italic;font-size:26px;letter-spacing:-.01em;color:#000;cursor:pointer;opacity:0;transition:opacity .6s ease .8s}
+.pantalla.in~.sonido{opacity:1}
+.sonido:hover{text-decoration:underline;text-underline-offset:5px}
+#fin{background:var(--rojo)}
+#fin .stage{background:var(--rojo);overflow:hidden}
+#fin .titulo{z-index:2}
+#fin .medio{display:flex;align-items:center;justify-content:space-between;flex:1;padding:0 14px}
+#fin .palabra,#fin .x,#fin .par{will-change:transform}
+#finObj{position:absolute;left:960px;top:822px;width:0;height:0}
+#finObj img{position:absolute;display:block;filter:grayscale(1) contrast(1.05);will-change:opacity,transform}
+#finObj img.recorte{mix-blend-mode:multiply}
+</style>
+<section class="frame seq" id="acto2" data-folio="/11">
+  <div class="pin">
+    <div class="track6" id="track8" style="width:400vw">
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (790px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <p class="ss1" style="top:348px;transform:rotate(-15deg)">(SS3)</p>
+          <h2 class="rojo-caja azul-caja" style="left:332px;top:477px;transform:translate(-50%,-50%) rotate(6deg);width:292px;padding-left:44px;font-size:78px">Acto II</h2>
+          <div class="capa on" data-p="0" data-s="0"><img class="dibujo in" src="img/planos/p3-0.jpg" alt="Axonometría del tercer subsuelo con la pasarela y las telas" style="left:853px;top:341px;width:848px;height:462px"><p class="regular" style="left:173px;top:637px">El tercer subsuelo está dedicado al<br>segundo piso de la muestra y<br>exposición del material del teatro<br>independiente</p></div>
+          <div class="capa" data-p="0" data-s="1"><img class="dibujo in" src="img/planos/p3-1.jpg" alt="Axonometría del tercer subsuelo con el recorrido inmersivo de telas resaltado en azul" style="left:853px;top:341px;width:848px;height:462px"><p class="regular" style="left:173px;top:637px">Este piso representa la<br>desmaterialización total de la<br>exhibición y alcanza el mayor nivel de<br>inmersividad, buscando retratar lo<br>mas fielmente posible la experiencia<br>teatral y su caracter efímero.</p></div>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (1109px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/ss3/f3.jpg" alt="Render del tercer subsuelo: pasarela con barandas rojas sobre una sala rodeada de telas blancas" style="left:60px;top:100px;width:1040px;height:931px">
+          <p class="chica" style="left:1169px;top:605px">Este piso busca replicar la<br>experiencia efímera del teatro<br>independiente a traves de<br>gestos que inmergen al visitante<br>en el espacio</p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (805px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/ss3/f4.jpg" alt="Render de telas iluminadas con proyecciones en el tercer subsuelo" style="left:60px;top:99px;width:741px;height:926px">
+          <p class="chica" style="left:895px;top:605px">Sobre telas se proyectan<br>imágenes, fotografías y videos,<br>tanto del material del archivo<br>oficial como material y<br>testimonios del archivo del público</p>
+        </div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="v-sec" style="left:calc(50% + (805px - 960px)*var(--s))"></div>
+        <div class="h-sec"></div>
+        <div class="stage">
+          <img class="render" src="img/ss3/f5.jpg" alt="Render de una escalera bajando hacia el tercer subsuelo entre telas iluminadas" style="left:57px;top:100px;width:745px;height:931px">
+          <p class="chica" style="left:895px;top:605px">La iluminación, los dispositivos de<br>exhibición y la profundidad del piso<br>generan la sensación de estar<br>sumergidos en una escena teatral</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAME 14 · FRASE ============ -->
+<section class="frame" id="cierreTxt" style="background:var(--rojo)">
+  <div class="stage">
+    <p class="italica mask frase-roja" data-in style="position:absolute;left:130px;top:560px">
+      <span class="l"><span>(Entre X Acto) es aquello que sucede</span></span>
+      <span class="l"><span>entre lo efímero y lo permanente, entre</span></span>
+      <span class="l"><span>el acontecimiento y el registro, entre lo</span></span>
+      <span class="l"><span>perdido y lo recuperado</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ FRAME 15 · CIERRE ROJO ============ -->
+<section class="frame" id="fin">
+<div class="stage">
+<div class="meta izq">
+  <p>(LANDING PAGE)<br>PROYECTO TESIS</p>
+  <p>DISEÑO UTDT<br><i>LABVII</i></p>
+</div>
+<div class="meta der">
+  <p class="sec">G34 <svg width="52" height="14" viewBox="0 0 52 14" aria-hidden="true"><line x1="0" y1="13" x2="52" y2="1" stroke="#000" stroke-width="1.2"/></svg> S1</p>
+  <p>CATALINA ALVIZO<br>MORA JÁUREGUI<br>CATALINA MANTOVANI</p>
+</div>
+<div id="finObj" aria-live="off"></div>
+<h2 class="titulo" aria-label="Entre Acto">
+  <svg class="par l" viewBox="0 0 130 450" aria-hidden="true"><polygon points="88,6 122,22 76,112 58,225 76,338 122,428 88,444 34,340 10,225 34,110" fill="none" stroke="#000" stroke-width="6" stroke-dasharray="16 10"/></svg>
+  <span class="medio" id="finMedio"><span class="palabra" id="finE">Entre</span><span class="x" id="finX" aria-hidden="true"><span></span><span></span></span><span class="palabra" id="finA">Acto</span></span>
+  <svg class="par r" viewBox="0 0 130 450" aria-hidden="true"><polygon points="88,6 122,22 76,112 58,225 76,338 122,428 88,444 34,340 10,225 34,110" fill="none" stroke="#000" stroke-width="6" stroke-dasharray="16 10"/></svg>
+</h2>
+</div>
+</section>
+
+<!-- ============ FRAME 12 · VIDEO ============ -->
+<section class="frame" id="video" data-folio="/12">
+  <div class="h-sec"></div>
+  <div class="stage">
+    <div class="cinta-am" data-in aria-label="(Entre X Acto) ¿Cómo es el proyecto?"><div class="rueda" aria-hidden="true"><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo es el proyecto?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo es el proyecto?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>(Entre X Acto)</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg><span>¿Cómo es el proyecto?</span><svg class="sep" width="30" height="62" viewBox="0 0 30 62" aria-hidden="true"><path d="M12 2 L17 2 L7 60 L2 60 Z M24 2 L29 2 L19 60 L14 60 Z" fill="none" stroke="#000" stroke-width="1"/></svg></div></div>
+    <div class="pantalla" id="pantalla" data-in>
+      <video id="vid" src="video/proyecto.mp4" muted loop playsinline preload="metadata" aria-label="Video del proyecto"></video>
+      <p class="aviso">(video del proyecto)</p>
+    </div>
+    <button class="sonido" id="sonido" type="button" aria-pressed="false">(activar sonido)</button>
+    <span style="position:absolute;left:368px;top:313px"><svg class="cruz" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M24 0h6v24h24v6H30v24h-6V30H0v-6h24z" fill="none" stroke="#ff1a0a" stroke-width="1" stroke-dasharray="2 1.5"/></svg></span>
+    <span style="position:absolute;left:1428px;top:313px"><svg class="cruz" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M24 0h6v24h24v6H30v24h-6V30H0v-6h24z" fill="none" stroke="#ff1a0a" stroke-width="1" stroke-dasharray="2 1.5"/></svg></span>
+    <span style="position:absolute;left:368px;top:909px"><svg class="cruz" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M24 0h6v24h24v6H30v24h-6V30H0v-6h24z" fill="none" stroke="#ff1a0a" stroke-width="1" stroke-dasharray="2 1.5"/></svg></span>
+    <span style="position:absolute;left:1428px;top:909px"><svg class="cruz" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M24 0h6v24h24v6H30v24h-6V30H0v-6h24z" fill="none" stroke="#ff1a0a" stroke-width="1" stroke-dasharray="2 1.5"/></svg></span>
+  </div>
+</section>
+
 <script>
 {
 const W = 1920, H = 1080;
 const root = document.documentElement;
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S = 1, OX = 0, OY = 0;
+const ZONAS = [];   // tramos con scroll lateral continuo
 
 // Escala de los cuadros 1920x1080 + desplazamiento del letterbox
 function encajar(){
@@ -370,6 +784,7 @@ function encajar(){
   S = Math.min(vw / W, vh / H);
   OX = (vw - W * S) / 2; OY = (vh - H * S) / 2;
   root.style.setProperty('--s', S);
+  if (typeof zonaF !== 'undefined') zonaF.pintar();
   diagonal();
 }
 
@@ -576,11 +991,10 @@ const afiches = [...secA.querySelectorAll('.af')];
 const marcados = afiches.filter(a => a.hasAttribute('data-marca'));
 const resto = afiches.filter(a => !a.hasAttribute('data-marca'));
 escalonar(dato, 0.1); escalonar(pregunta, 0.1); escalonar(sino, 0.1);
-const PAUSA = 2000, CADA = 500, APARECE = 220;   // aparecen cada 0,22 s, se van cada 0,5 s   // 2 s solo texto; un afiche cada 0,5 s
+const PAUSA = 500, CADA = 500, APARECE = 220;   // aparecen cada 0,22 s, se van cada 0,5 s   // 2 s solo texto; un afiche cada 0,5 s
 let estadoA = 'nada', tA = [];
-// Línea diagonal + desplazamiento lateral: una sola línea que cruza las dos pantallas
-const DUR = 2600;            // ms del gesto completo
-let tl = 0, objetivo = 0, raf = 0, prev = 0, mov = 0;
+// Línea diagonal + desplazamiento lateral, siguiendo el scroll de forma continua
+let tl = 0, mov = 0;
 const suave = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
 function pintarLateral(){
   const vw = innerWidth;
@@ -593,18 +1007,12 @@ function pintarLateral(){
   }
   lineaMask.setAttribute('stroke-dasharray', L);
   lineaMask.setAttribute('stroke-dashoffset', L * (1 - tl));
-  mov = suave(clamp((tl - 0.28) / 0.72));
+  mov = clamp((tl - 0.2) / 0.8);
   track.style.transform = `translateX(${-mov * vw}px)`;
 }
-function paso(now){
-  const dt = now - prev; prev = now;
-  const dir = Math.sign(objetivo - tl);
-  if (dir) tl = dir > 0 ? Math.min(objetivo, tl + dt / DUR) : Math.max(objetivo, tl - dt / DUR * 1.6);
-  pintarLateral();
-  const r = secA.getBoundingClientRect();
-  if (r.top <= innerHeight * 0.5 && r.bottom > innerHeight * 0.5) document.body.classList.toggle('rojo', mov < 0.5);
-  raf = tl === objetivo ? 0 : requestAnimationFrame(paso);
-}
+const zonaA = { sec: secA, val: 0, target: 0, max: () => 1500,
+  pintar(){ tl = this.val / 1500; pintarLateral(); archivo(); } };
+ZONAS.push(zonaA);
 const clamp = v => Math.min(1, Math.max(0, v));
 function irA(estado){
   if (estado === estadoA) return;
@@ -616,7 +1024,7 @@ function irA(estado){
     pregunta.classList.remove('in','out'); sino.classList.remove('in');
   }
   if (estado === 'pregunta') {
-    const llegada = antes === 'nada' ? (1 - tl) * DUR + 150 : 0;   // esperar a que termine el scroll lateral
+    const llegada = 0;
     afiches.forEach(a => a.classList.remove('on'));
     sino.classList.remove('in'); pregunta.classList.remove('out');
     tA.push(setTimeout(() => pregunta.classList.add('in'), llegada));
@@ -633,19 +1041,16 @@ function irA(estado){
 }
 function archivo(){
   const r = secA.getBoundingClientRect(), vh = innerHeight;
-  const y = -r.top;
-  const p1 = clamp(y / vh), p2 = clamp((y - vh) / vh);
+  const p2 = clamp(-r.top / vh);
   const activo = r.top <= vh * 0.5 && r.bottom > vh * 0.5;
   if (r.top < vh * 0.5) dato.classList.add('in');
-  objetivo = (activo || r.top < 0) && p1 > 0.5 ? 1 : 0;
-  if (!raf) { prev = performance.now(); raf = requestAnimationFrame(paso); }
   if (!activo) document.body.classList.remove('rojo');
   else document.body.classList.toggle('rojo', mov < 0.5);
-  irA(p2 > 0.6 ? 'guarda' : p1 > 0.8 ? 'pregunta' : 'nada');
+  irA(p2 > 0.6 ? 'guarda' : activo && tl > 0.93 ? 'pregunta' : 'nada');
 }
 addEventListener('scroll', archivo, { passive: true });
 addEventListener('resize', pintarLateral);
-archivo();
+pintarLateral(); archivo();
 
 /* ---------- FRAME 5 · oportunidad ---------- */
 const secO = document.getElementById('opor');
@@ -681,6 +1086,211 @@ function propuesta(){
 }
 addEventListener('scroll', propuesta, { passive: true });
 propuesta();
+
+/* ---------- FRAME 7 · Espacio Diagonal ---------- */
+const secE = document.getElementById('espd');
+const espEls = ['cintaAm','cEsp','cDia','espTxt','dib1'].map(id => document.getElementById(id));
+escalonar(espEls[3], 0.6);
+function espacio(){
+  const r = secE.getBoundingClientRect(), vh = innerHeight;
+  const dentro = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+  if (dentro) espEls.forEach(el => el.classList.add('in'));
+  else if (r.top > vh * 0.95 || r.bottom < vh * 0.05) espEls.forEach(el => el.classList.remove('in'));
+}
+addEventListener('scroll', espacio, { passive: true });
+espacio();
+
+/* ---------- FRAME 8 · Foyer + renders: el scroll vertical mueve la pista hacia el costado ---------- */
+const secF = document.getElementById('foyer');
+const track5 = document.getElementById('track5');
+const paneles = [...secF.querySelectorAll('[data-panel]')];
+paneles.forEach(pn => pn.querySelectorAll('.mask').forEach(m => escalonar(m, 0.45)));
+const zonaF = { sec: secF, val: 0, target: 0, paso: () => innerWidth, max: () => (paneles.length - 1) * innerWidth,
+  pintar(){
+    track5.style.transform = `translateX(${-this.val}px)`;
+  } };
+ZONAS.push(zonaF);
+zonaF.pintar();
+function foyer(){
+  const r = secF.getBoundingClientRect(), vh = innerHeight;
+  const activo = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+  paneles[0].querySelectorAll('.mask, .fade, .foyer-caja, .dibujo').forEach(el => {
+    if (activo) el.classList.add('in');
+    else if (r.top > vh * 0.95 || r.bottom < vh * 0.05) el.classList.remove('in');
+  });
+}
+addEventListener('scroll', foyer, { passive: true });
+foyer();
+
+/* ---------- FRAME 9 · Tras bambalinas: pasos fijos (cambia el contenido) y pasos laterales ---------- */
+const secT = document.getElementById('tras');
+const track6 = document.getElementById('track6');
+const PASOS = [[0,0],[0,1],[1,0],[2,0],[3,0],[3,1],[3,2],[4,0],[5,0]];  // [pantalla, variante]
+const capas = [...secT.querySelectorAll('.capa')];
+const zonaT = { sec: secT, val: 0, target: 0, paso: () => innerWidth, max: () => (PASOS.length - 1) * innerWidth,
+  pintar(){
+    const vw = innerWidth, f = this.val / vw;
+    const i = Math.min(PASOS.length - 1, Math.floor(f)), j = Math.min(PASOS.length - 1, i + 1), t = f - i;
+    const a = PASOS[i][0], b = PASOS[j][0];
+    const X = a === b ? a : mix(a, b, t);
+    track6.style.transform = `translateX(${-X * vw}px)`;
+    const k = Math.round(f);
+    const sub = { 0: k >= 1 ? 1 : 0, 3: Math.min(2, Math.max(0, k - 4)) };
+    capas.forEach(c => c.classList.toggle('on', sub[c.dataset.p] == c.dataset.s));
+    if (secT.dataset.f != sub[3]) secT.dataset.f = sub[3];
+  } };
+ZONAS.push(zonaT);
+zonaT.pintar();
+
+/* ---------- FRAME 10 · Acto I: misma lógica de pasos fijos y laterales ---------- */
+function secuenciaLateral(sec, track, pasos){
+  const capasS = [...sec.querySelectorAll('.capa')];
+  const z = { sec, val: 0, target: 0, paso: () => innerWidth, max: () => (pasos.length - 1) * innerWidth,
+    pintar(){
+      const vw = innerWidth, f = this.val / vw;
+      const i = Math.min(pasos.length - 1, Math.floor(f)), j = Math.min(pasos.length - 1, i + 1), t = f - i;
+      const a = pasos[i][0], b = pasos[j][0];
+      track.style.transform = `translateX(${-(a === b ? a : mix(a, b, t)) * vw}px)`;
+      const k = Math.round(f), sub = {};
+      pasos.forEach(([pn, v], idx) => { if (idx <= k) sub[pn] = v; else if (!(pn in sub)) sub[pn] = 0; });
+      capasS.forEach(c => c.classList.toggle('on', sub[c.dataset.p] == c.dataset.s));
+      const fv = String(sub[3] ?? 0); if (sec.dataset.f !== fv) sec.dataset.f = fv;
+    } };
+  ZONAS.push(z); z.pintar();
+  return z;
+}
+const zonaActo = secuenciaLateral(document.getElementById('acto'), document.getElementById('track7'),
+  [[0,0],[0,1],[1,0],[2,0],[3,0],[4,0],[4,1],[5,0],[5,1],[6,0]]);
+// animación de Acto I: corre desde el principio cada vez que se llega a ese cuadro
+const animActo = document.getElementById('animActo');
+let animActiva = false;
+setInterval(() => {
+  const sec = zonaActo.sec, r = sec.getBoundingClientRect();
+  const enCuadro = Math.abs(r.top) < innerHeight * 0.3 && Math.abs(zonaActo.val / innerWidth - 4) < 0.35;
+  if (enCuadro && !animActiva) { animActiva = true; try { animActo.currentTime = 0; } catch (e) {} animActo.play().catch(() => {}); }
+  else if (!enCuadro && animActiva) { animActiva = false; animActo.pause(); }
+}, 150);
+
+/* ---------- FRAME 11 · Acto II (SS3) ---------- */
+secuenciaLateral(document.getElementById('acto2'), document.getElementById('track8'), [[0,0],[0,1],[1,0],[2,0],[3,0]]);
+
+/* ---------- FRAMES 12–14 · aparecen al llegar ---------- */
+['video','cierreTxt'].forEach(id => document.querySelectorAll('#' + id + ' .mask').forEach(m => escalonar(m, 0.35)));
+const vid = document.getElementById('vid'), pantalla = document.getElementById('pantalla');
+vid.addEventListener('loadeddata', () => pantalla.classList.add('con-video'));
+const sonido = document.getElementById('sonido');
+sonido.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) vid.play().catch(() => {}); sonido.textContent = vid.muted ? '(activar sonido)' : '(silenciar)'; sonido.setAttribute('aria-pressed', String(!vid.muted)); });
+function llegadas(){
+  const vh = innerHeight;
+  ['video','cierreTxt'].forEach(id => {
+    const sec = document.getElementById(id), r = sec.getBoundingClientRect();
+    const dentro = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+    if (dentro) sec.querySelectorAll('[data-in]').forEach(el => el.classList.add('in'));
+    else if (r.top > vh * 0.95 || r.bottom < vh * 0.05) sec.querySelectorAll('[data-in]').forEach(el => el.classList.remove('in'));
+    if (id === 'video' && pantalla.classList.contains('con-video')) { if (dentro) vid.play().catch(() => {}); else vid.pause(); }
+  });
+}
+addEventListener('scroll', llegadas, { passive: true });
+llegadas();
+
+/* ---------- FRAME 15 · cierre: paréntesis en el medio → se abren → la X cambia por objetos del archivo ---------- */
+const OBJETOS = [{"src": "img/obj/barbero.png", "w": 272, "h": 364, "recorte": true}, {"src": "img/obj/escultura.png", "w": 308, "h": 311, "recorte": true}, {"src": "img/obj/mimo.png", "w": 281, "h": 510, "recorte": true}, {"src": "img/obj/nino.png", "w": 251, "h": 558, "recorte": true}, {"src": "img/obj/o01.jpg", "w": 450, "h": 831, "recorte": false}, {"src": "img/obj/o02.jpg", "w": 524, "h": 585, "recorte": false}, {"src": "img/obj/o03.jpg", "w": 1035, "h": 1400, "recorte": false}, {"src": "img/obj/o04.jpg", "w": 252, "h": 571, "recorte": false}, {"src": "img/obj/o05.jpg", "w": 940, "h": 600, "recorte": false}, {"src": "img/obj/o06.jpg", "w": 800, "h": 450, "recorte": false}, {"src": "img/obj/o07.jpg", "w": 780, "h": 439, "recorte": false}, {"src": "img/obj/o08.jpg", "w": 751, "h": 1005, "recorte": false}, {"src": "img/obj/o09.jpg", "w": 720, "h": 487, "recorte": false}, {"src": "img/obj/o10.jpg", "w": 940, "h": 600, "recorte": false}, {"src": "img/obj/o11.jpg", "w": 500, "h": 362, "recorte": false}, {"src": "img/obj/o12.jpg", "w": 1024, "h": 683, "recorte": false}, {"src": "img/obj/o13.jpg", "w": 1200, "h": 630, "recorte": false}, {"src": "img/obj/o14.jpg", "w": 261, "h": 571, "recorte": false}, {"src": "img/obj/o15.jpg", "w": 1200, "h": 900, "recorte": false}, {"src": "img/obj/o16.jpg", "w": 500, "h": 364, "recorte": false}, {"src": "img/obj/o17.jpg", "w": 399, "h": 501, "recorte": false}, {"src": "img/obj/o18.jpg", "w": 720, "h": 503, "recorte": false}, {"src": "img/obj/o19.jpg", "w": 604, "h": 449, "recorte": false}, {"src": "img/obj/o20.jpg", "w": 354, "h": 354, "recorte": false}, {"src": "img/obj/o21.jpg", "w": 232, "h": 331, "recorte": false}, {"src": "img/obj/o22.jpg", "w": 940, "h": 600, "recorte": false}, {"src": "img/obj/sillon.png", "w": 358, "h": 184, "recorte": true}, {"src": "img/afiches/11-4.jpg", "w": 133, "h": 212, "recorte": false}, {"src": "img/afiches/12-2.jpg", "w": 283, "h": 125, "recorte": false}, {"src": "img/afiches/18-2.jpg", "w": 129, "h": 288, "recorte": false}, {"src": "img/afiches/20-18.jpg", "w": 126, "h": 282, "recorte": false}, {"src": "img/afiches/21-2.jpg", "w": 125, "h": 284, "recorte": false}, {"src": "img/afiches/23-3.jpg", "w": 275, "h": 121, "recorte": false}, {"src": "img/afiches/24-3.jpg", "w": 327, "h": 148, "recorte": false}, {"src": "img/afiches/59-1.jpg", "w": 130, "h": 292, "recorte": false}, {"src": "img/afiches/71-1.jpg", "w": 124, "h": 282, "recorte": false}, {"src": "img/afiches/72-1.jpg", "w": 130, "h": 298, "recorte": false}, {"src": "img/afiches/82-1.jpg", "w": 119, "h": 273, "recorte": false}, {"src": "img/afiches/9-3.jpg", "w": 129, "h": 288, "recorte": false}];
+const finSec = document.getElementById('fin');
+const fPI = finSec.querySelector('.par.l'), fPD = finSec.querySelector('.par.r');
+const fMedio = document.getElementById('finMedio'), fE = document.getElementById('finE'), fA = document.getElementById('finA'), fX = document.getElementById('finX');
+const finObj = document.getElementById('finObj');
+const tween = (ms, fn, curva = ease) => new Promise(ok => { const t0 = performance.now();
+  const paso = t => { const k = Math.min(1, (t - t0) / ms); fn(curva(k)); k < 1 ? requestAnimationFrame(paso) : ok(); };
+  requestAnimationFrame(paso); });
+const esperar = ms => new Promise(ok => setTimeout(ok, ms));
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+// cola: recortes intercalados con fotos y afiches
+const cola = (() => { const rec = OBJETOS.filter(o => o.recorte), resto = OBJETOS.filter(o => !o.recorte).sort(() => Math.random() - .5);
+  const out = []; let r = 0; resto.forEach((o, i) => { if (i % 3 === 0 && r < rec.length) out.push(rec[r++]); out.push(o); }); while (r < rec.length) out.push(rec[r++]); return out; })();
+const precargadas = new Set();
+function precargar(i){ const o = cola[i % cola.length]; if (!precargadas.has(o.src)) { const im = new Image(); im.src = o.src; precargadas.add(o.src); } return o; }
+function nodoObj(o){
+  const im = new Image(); im.src = o.src; im.alt = 'Pieza del archivo';
+  let w, h;
+  if (o.recorte) { w = o.w; h = o.h; const k = Math.min(330 / w, 440 / h); w *= k; h *= k; }
+  else { const r = o.w / o.h; w = Math.sqrt(300 * 300 * r); h = w / r; const k = Math.min(1, 340 / w, 430 / h); w *= k; h *= k; }
+  im.width = Math.round(w); im.height = Math.round(h);
+  if (o.recorte) im.className = 'recorte';
+  im.style.left = (-w / 2) + 'px'; im.style.top = (-h / 2) + 'px';
+  im._giro = o.recorte ? 0 : (Math.random() * 10 - 5);
+  return im;
+}
+let iObj = 0, cambiando = false, ciclo = 0, vuelta = 0, finHecho = false;
+async function otroObjeto(id){
+  if (cambiando || id !== vuelta) return; cambiando = true;
+  const viejo = finObj.querySelector('img');
+  if (viejo) { await tween(180, k => { viejo.style.opacity = 1 - k; viejo.style.transform = `rotate(${viejo._giro}deg) scale(${1 - .08 * k})`; }); viejo.remove(); }
+  if (id !== vuelta) { cambiando = false; return; }
+  const o = precargar(iObj++); precargar(iObj); precargar(iObj + 1);
+  const im = nodoObj(o); im.style.opacity = 0; finObj.appendChild(im);
+  await (im.decode ? im.decode().catch(() => {}) : Promise.resolve());
+  await tween(260, k => { im.style.opacity = k; im.style.transform = `rotate(${im._giro}deg) scale(${.9 + .1 * k})`; }, easeOut);
+  cambiando = false;
+}
+let base = null;   // posiciones finales (en px del cuadro de 1920)
+function medirFin(){
+  [fPI, fPD, fE, fA, fX, fMedio].forEach(el => { el.style.transform = ''; });
+  fMedio.style.clipPath = '';
+  const st = finSec.querySelector('.stage').getBoundingClientRect(), k = 1920 / st.width;
+  const x = el => { const r = el.getBoundingClientRect(); return { l: (r.left - st.left) * k, r: (r.right - st.left) * k }; };
+  base = { pi: x(fPI), pd: x(fPD), m: x(fMedio) };
+}
+function estadoInicial(){
+  vuelta++; clearInterval(ciclo); finHecho = false; cambiando = false;
+  finObj.innerHTML = '';
+  medirFin();
+  const c = 960, dI = (c - 70) - base.pi.r, dD = (c + 70) - base.pd.l;
+  fPI.style.transform = `translateX(${dI}px)`; fPD.style.transform = `translateX(${dD}px) scaleX(-1)`;
+  fPI.style.opacity = fPD.style.opacity = 0;
+  fMedio.style.clipPath = 'inset(0 50% 0 50%)';
+  fX.style.opacity = 1; fX.style.transform = ''; fE.style.transform = fA.style.transform = '';
+  return { dI, dD };
+}
+async function introFin(){
+  const { dI, dD } = estadoInicial(), id = vuelta;
+  const mw = base.m.r - base.m.l;
+  await tween(500, k => { fPI.style.opacity = fPD.style.opacity = k; });
+  if (id !== vuelta) return;
+  await esperar(250);
+  await tween(1150, k => {
+    const a = dI * (1 - k), b = dD * (1 - k);
+    fPI.style.transform = `translateX(${a}px)`; fPD.style.transform = `translateX(${b}px) scaleX(-1)`;
+    // la ventana del texto se abre junto con los paréntesis
+    const izq = (base.pi.r + a) - base.m.l, der = base.m.r - (base.pd.l + b);
+    fMedio.style.clipPath = `inset(-40px ${Math.max(0, der / mw * 100)}% -40px ${Math.max(0, izq / mw * 100)}%)`;
+  });
+  if (id !== vuelta) return;
+  fMedio.style.clipPath = '';
+  await esperar(900);
+  if (id !== vuelta) return;
+  // la X gira y se va; las palabras y los paréntesis se separan para dejar lugar
+  tween(420, k => { fX.style.opacity = 1 - k; fX.style.transform = `rotate(${90 * k}deg) scale(${1 - .6 * k})`; });
+  tween(800, k => {
+    fE.style.transform = `translateX(${-76 * k}px)`; fA.style.transform = `translateX(${76 * k}px)`;
+    fPI.style.transform = `translateX(${-38 * k}px)`; fPD.style.transform = `translateX(${38 * k}px) scaleX(-1)`;
+  });
+  await esperar(420);
+  if (id !== vuelta) return;
+  finHecho = true;
+  await otroObjeto(id);
+  ciclo = setInterval(() => otroObjeto(id), 1100);
+}
+let finActivo = false;
+function cierre(){
+  const r = finSec.getBoundingClientRect(), vh = innerHeight;
+  const dentro = r.top < vh * 0.35 && r.bottom > vh * 0.65;
+  if (dentro && !finActivo) { finActivo = true; if (quieto) { medirFin(); } else introFin(); }
+  if (!dentro && finActivo && (r.top > vh * 0.9 || r.bottom < vh * 0.1)) { finActivo = false; estadoInicial(); }
+}
+for (let i = 0; i < 4; i++) precargar(i);
+addEventListener('scroll', cierre, { passive: true });
+addEventListener('resize', () => { if (!finActivo) estadoInicial(); });
+if (document.fonts) document.fonts.ready.then(() => { if (!finActivo) estadoInicial(); cierre(); }); else { estadoInicial(); cierre(); }
 addEventListener('scroll', diagonal, { passive: true });
 addEventListener('resize', encajar);
 encajar();
@@ -689,7 +1299,10 @@ encajar();
 const heroSec = document.getElementById('inicio');
 function marco(){
   // la grilla se muestra en cuanto se sale del inicio (también si la página carga más abajo)
-  const fuera = heroSec.getBoundingClientRect().bottom < innerHeight * 0.5;
+  const rf = document.getElementById('fin').getBoundingClientRect();
+  const rt = document.getElementById('cierreTxt').getBoundingClientRect();
+  const enFin = (rf.top < innerHeight * 0.5 && rf.bottom > innerHeight * 0.5) || (rt.top < innerHeight * 0.5 && rt.bottom > innerHeight * 0.5);
+  const fuera = heroSec.getBoundingClientRect().bottom < innerHeight * 0.5 && !enFin;
   document.body.classList.toggle('claro', fuera);
   if (fuera) document.body.classList.add('grilla');
   const mid = innerHeight / 2;
@@ -706,25 +1319,29 @@ function paradas(){
     .map(el => Math.min(max, Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY))));
   return [...new Set(ys)].sort((a, b) => a - b);
 }
-let bloqueado = false, ultimoGesto = 0, anim = 0;
+let bloqueado = false, anim = 0, pendiente = 0, ultimoGesto = 0;
 function cercana(ps){
   let i = 0, d = Infinity;
   ps.forEach((y, k) => { const dd = Math.abs(y - scrollY); if (dd < d) { d = dd; i = k; } });
   return i;
 }
-const deslizar = t => 1 - Math.pow(1 - t, 3);   // responde al instante y frena suave
-function irHasta(y, ms = 1050){
+// curva suave: arranca con decisión y se posa despacio
+const deslizar = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const deslizarRapido = t => 1 - Math.pow(1 - t, 4);
+function irHasta(y, ms, curva = deslizar){
   cancelAnimationFrame(anim);
   const y0 = scrollY, t0 = performance.now();
+  if (ms === undefined) ms = Math.min(1400, 780 + Math.abs(y - y0) / innerHeight * 60);
+  if (Math.abs(y - y0) < 1) { bloqueado = false; return; }
   bloqueado = true;
   const f = now => {
     const t = Math.min(1, (now - t0) / ms);
-    scrollTo(0, y0 + (y - y0) * deslizar(t));
+    scrollTo(0, y0 + (y - y0) * curva(t));
     if (t < 1) { anim = requestAnimationFrame(f); return; }
-    // se libera cuando termina el movimiento y el gesto (inercia del trackpad) se calmó
-    const espera = () => (performance.now() - ultimoGesto > 250 || performance.now() - t0 > ms + 3000)
-      ? (bloqueado = false) : setTimeout(espera, 60);
-    espera();
+    bloqueado = false;
+    marcarNav();
+    // si el usuario pidió otro paso mientras se movía, se encadena sin esperar
+    if (pendiente) { const d = pendiente; pendiente = 0; requestAnimationFrame(() => paso(d)); }
   };
   anim = requestAnimationFrame(f);
 }
@@ -735,30 +1352,386 @@ function avanzar(dir){
   if (dir > 0) j = ps[i] > scrollY + 4 ? i : i + 1;
   else j = ps[i] < scrollY - 4 ? i : i - 1;
   j = Math.min(ps.length - 1, Math.max(0, j));
+  if (ps[j] === Math.round(scrollY)) return;
   irHasta(ps[j]);
+}
+// Tramos laterales
+const VEL = 1.4;
+function zonaActual(){
+  return ZONAS.find(z => Math.abs(z.sec.getBoundingClientRect().top) < 8);
+}
+let rafZ = 0;
+function animarZonas(){
+  let sigue = false;
+  ZONAS.forEach(z => {
+    const d = z.target - z.val;
+    if (Math.abs(d) > 0.5) { z.val += d * (z.paso ? 0.14 : 0.12); sigue = true; } else z.val = z.target;
+    z.pintar();
+  });
+  rafZ = sigue ? requestAnimationFrame(animarZonas) : 0;
+}
+const moverZonas = () => { if (!rafZ) rafZ = requestAnimationFrame(animarZonas); };
+// un paso de navegación: hacia abajo (1) o hacia arriba (-1), lateral si la página está en un tramo lateral
+function paso(dir){
+  if (bloqueado) { pendiente = dir; return; }
+  const z = zonaActual();
+  if (z && z.paso) {
+    const p = z.paso(), max = z.max();
+    const actual = Math.round(z.target / p) * p;
+    if ((dir < 0 && actual <= 0) || (dir > 0 && actual >= max)) {
+      // borde del tramo: si todavía se está acomodando, espera un instante y sale
+      if (Math.abs(z.val - z.target) > p * 0.35) { pendiente = dir; esperarZona(z); return; }
+      avanzar(dir); return;
+    }
+    z.target = Math.min(max, Math.max(0, actual + dir * p));
+    moverZonas();
+    return;
+  }
+  if (z && !z.paso) {   // tramo continuo (archivo): con un gesto nuevo en el borde, sale
+    const max = z.max();
+    if ((dir < 0 && z.target <= 0.5) || (dir > 0 && z.target >= max - 0.5)) { avanzar(dir); return; }
+    z.target = Math.min(max, Math.max(0, z.target + dir * innerWidth * 0.5));
+    moverZonas(); return;
+  }
+  avanzar(dir);
+}
+let tZona = 0;
+function esperarZona(z){
+  clearTimeout(tZona);
+  tZona = setTimeout(() => {
+    if (Math.abs(z.val - z.target) > z.paso() * 0.35) return esperarZona(z);
+    if (pendiente) { const d = pendiente; pendiente = 0; paso(d); }
+  }, 60);
+}
+/* Detector de gestos: la inercia del trackpad (valores que decrecen) no cuenta como gesto nuevo;
+   una pausa, un cambio de dirección o un nuevo empujón sí. */
+let gT = 0, gM = 0, gDir = 0, gDisparo = 0;
+function gestoNuevo(delta){
+  const t = performance.now(), m = Math.abs(delta), dir = Math.sign(delta);
+  const pausa = t - gT > 170, giro = dir !== gDir, empujon = m > gM * 1.5 && m > 10 && t - gDisparo > 380;
+  gT = t; gM = m; gDir = dir;
+  if (pausa || giro || empujon) { gDisparo = t; return true; }
+  return false;
 }
 addEventListener('wheel', e => {
   if (e.ctrlKey) return;
   e.preventDefault();
-  if (Math.abs(e.deltaY) < 2) return;
+  let delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (e.deltaMode === 1) delta *= 40;
+  if (Math.abs(delta) < 1) return;
+  const nuevo = gestoNuevo(delta);
   ultimoGesto = performance.now();
-  if (!bloqueado) avanzar(Math.sign(e.deltaY));
+  const z = !bloqueado && zonaActual();
+  if (z && !z.paso) {                 // el tramo continuo sigue el dedo
+    const max = z.max(), t = z.target + delta * VEL;
+    if ((t < 0 && z.target <= 0.5) || (t > max && z.target >= max - 0.5)) { if (nuevo) avanzar(Math.sign(delta)); return; }
+    z.target = Math.min(max, Math.max(0, t)); moverZonas(); return;
+  }
+  if (nuevo) paso(Math.sign(delta));
 }, { passive: false });
 addEventListener('keydown', e => {
-  const abajo = ['ArrowDown','PageDown',' '].includes(e.key), arriba = ['ArrowUp','PageUp'].includes(e.key);
+  if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
+  const abajo = ['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key), arriba = ['ArrowUp','PageUp','ArrowLeft'].includes(e.key);
+  if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); saltarA(e.key === 'Home' ? 0 : NAV.length - 1); return; }
   if (!abajo && !arriba) return;
   e.preventDefault();
-  if (!bloqueado) avanzar(abajo ? 1 : -1);
+  if (e.repeat && bloqueado) return;
+  paso(abajo ? 1 : -1);
 });
-// táctil o barra de scroll: al soltar, se acomoda en la parada más cercana
+// táctil: un deslizamiento = un paso (vertical u horizontal)
+let tx = 0, ty = 0, tt = 0, tMov = false;
+addEventListener('touchstart', e => { if (e.touches.length !== 1) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = performance.now(); tMov = false; }, { passive: true });
+addEventListener('touchmove', e => {
+  if (e.touches.length !== 1) return;
+  e.preventDefault();
+  const z = !bloqueado && zonaActual();
+  if (z && !z.paso) {
+    const dy = ty - e.touches[0].clientY, dx = tx - e.touches[0].clientX, d = Math.abs(dy) > Math.abs(dx) ? dy : dx;
+    const max = z.max(); z.target = Math.min(max, Math.max(0, z.target + d * 2)); moverZonas();
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tMov = true;
+  }
+}, { passive: false });
+addEventListener('touchend', e => {
+  const c = e.changedTouches[0]; if (!c) return;
+  const dy = ty - c.clientY, dx = tx - c.clientX;
+  const d = Math.abs(dy) > Math.abs(dx) ? dy : dx;
+  if (Math.abs(d) < 35) return;
+  const z = zonaActual();
+  if (z && !z.paso && tMov) {
+    const max = z.max();
+    if ((d < 0 && z.target > 0.5) || (d > 0 && z.target < max - 0.5)) return;
+  }
+  paso(Math.sign(d));
+}, { passive: true });
+addEventListener('resize', () => ZONAS.forEach(z => { z.target = Math.min(z.target, z.max()); z.val = Math.min(z.val, z.max()); z.pintar(); }));
+// barra de scroll: al soltar, se acomoda en la parada más cercana
 let quieto2 = 0;
 addEventListener('scroll', () => {
+  marcarNav();
   if (bloqueado) return;
   clearTimeout(quieto2);
-  quieto2 = setTimeout(() => { if (!bloqueado) { const ps = paradas(); const y = ps[cercana(ps)]; if (Math.abs(y - scrollY) > 2) irHasta(y, 450); } }, 220);
+  quieto2 = setTimeout(() => {
+    if (bloqueado || performance.now() - ultimoGesto < 400) return;
+    const ps = paradas(); const y = ps[cercana(ps)];
+    if (Math.abs(y - scrollY) > 2) irHasta(y, 450, deslizarRapido);
+  }, 220);
 }, { passive: true });
+
+/* Índice lateral: un punto por sección, para saltar y volver arriba fácil */
+const NAV = [['inicio','Inicio'],['cita','Cita'],['diagonal','Espacio Diagonal'],['mapa','Mapa'],['archivo','Archivo'],['opor','Oportunidad'],['prop','Propuesta'],['espd','El edificio'],['foyer','Foyer'],['tras','Tras bambalinas'],['acto','Acto I'],['acto2','Acto II'],['cierreTxt','Entre X Acto'],['fin','Cierre'],['video','Video']]
+  .map(([id, txt]) => ({ sec: document.getElementById(id), txt })).filter(n => n.sec);
+const indice = document.createElement('nav');
+indice.className = 'indice'; indice.setAttribute('aria-label', 'Secciones');
+NAV.forEach((n, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', n.txt);
+  b.innerHTML = '<span class="et">' + n.txt + '</span>';
+  b.addEventListener('click', () => saltarA(i));
+  indice.appendChild(b); n.btn = b;
+});
+document.body.appendChild(indice);
+function saltarA(i){
+  const n = NAV[i]; if (!n) return;
+  pendiente = 0;
+  const destino = Math.round(n.sec.getBoundingClientRect().top + scrollY);
+  // al entrar a un tramo lateral desde un salto, empieza por su primer cuadro (o el último si se llega desde abajo)
+  ZONAS.forEach(z => { if (z.sec === n.sec) { z.target = z.val = 0; z.base = 0; z.pintar(); } });
+  irHasta(Math.min(destino, document.documentElement.scrollHeight - innerHeight));
+}
+function marcarNav(){
+  const mid = innerHeight / 2; let act = 0;
+  NAV.forEach((n, i) => { const r = n.sec.getBoundingClientRect(); if (r.top <= mid) act = i; });
+  NAV.forEach((n, i) => { n.btn.classList.toggle('on', i === act); n.btn.toggleAttribute('aria-current', i === act); });
+  const enRojo = ['inicio', 'fin', 'cierreTxt'].includes(NAV[act].sec.id);
+  indice.classList.toggle('sobre-rojo', enRojo);
+  indice.classList.toggle('oculto', NAV[act].sec.id === 'fin' || NAV[act].sec.id === 'inicio');
+}
+marcarNav();
 marco();
 }
 </script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+/* Planos de cada piso dibujados desde el modelo 3D del edificio (modelo/edificio.json).
+   Mientras el modelo carga (o si no se puede cargar) quedan las láminas en imagen. */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+{
+  const PISOS = [
+    { bajo: -0.15, corte: 4.2 },     // planta baja
+    { bajo: -5.85, corte: -2.0 },    // subsuelo 1
+    { bajo: -11.9, corte: -8.2 },    // subsuelo 2
+    { bajo: -17.95, corte: -14.2 },  // subsuelo 3
+  ];
+  const TECHO_PB = 7.55, NPT = [0.27, -5.47, -11.52, -17.52];
+  PISOS.forEach((p, i) => { p.techo = i === 0 ? TECHO_PB : NPT[i - 1] + 0.03; });
+
+  // imágenes a reemplazar: img/planos/pN-*.jpg -> piso N; la primera de cada piso con la circulación en rojo
+  const destinos = [[], [], [], []];
+  document.querySelectorAll('img[src^="img/planos/p"]').forEach(img => {
+    const n = +img.getAttribute('src').match(/planos\/p(\d)/)[1];
+    destinos[n].push(img);
+  });
+
+  const AZ = THREE.MathUtils.degToRad(-40), EL = THREE.MathUtils.degToRad(35);
+  const DIR = new THREE.Vector3(Math.cos(EL) * Math.cos(AZ), Math.sin(EL), -Math.cos(EL) * Math.sin(AZ));
+  const ROJO = 0xff1a0a, NEGRO = 0x161616;
+  const MA = new THREE.Vector2(-4.5, -15.2), MB = new THREE.Vector2(7.0, -1.8);
+  const nM = new THREE.Vector3(-(MB.y - MA.y), 0, MB.x - MA.x).normalize();
+  const FUERA = [
+    new THREE.Plane(nM, -(nM.x * MA.x + nM.z * MA.y) + 0.4),
+    new THREE.Plane(new THREE.Vector3(0, 0, 1), 2.0),
+  ];
+  const TAPA = [11.25, -1.8, 12.35, 15.15];
+  const enFuera = (x, z) => FUERA.every(pl => pl.normal.x * x + pl.normal.z * z + pl.constant < 0);
+
+  function materiales(colorCirc) {
+    const clip = { clippingPlanes: FUERA, clipIntersection: true };
+    return {
+      blanco: new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, ...clip }),
+      vidrio: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35,
+        depthWrite: false, side: THREE.DoubleSide, ...clip }),
+      linea: new THREE.LineBasicMaterial({ color: NEGRO, ...clip }),
+      rojo: new THREE.LineBasicMaterial({ color: colorCirc, ...clip }),
+      tapa: new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+    };
+  }
+
+  function cortar(g, h) {
+    const P = g.attributes.position.array, I = g.index ? g.index.array : null;
+    const n = I ? I.length : P.length / 3, out = [];
+    const v = i => I ? I[i] : i;
+    for (let t = 0; t < n; t += 3) {
+      const a = v(t) * 3, b = v(t + 1) * 3, c = v(t + 2) * 3;
+      const da = P[a + 1] - h, db = P[b + 1] - h, dc = P[c + 1] - h;
+      if ((da > 0 && db > 0 && dc > 0) || (da < 0 && db < 0 && dc < 0)) continue;
+      const pts = [];
+      for (const [p, q, dp, dq] of [[a, b, da, db], [b, c, db, dc], [c, a, dc, da]]) {
+        if ((dp > 0) === (dq > 0) || dp === dq) continue;
+        const k = dp / (dp - dq);
+        pts.push(P[p] + (P[q] - P[p]) * k, h, P[p + 2] + (P[q + 2] - P[p + 2]) * k);
+      }
+      if (pts.length === 6) out.push(...pts);
+    }
+    if (!out.length) return null;
+    const s = new THREE.BufferGeometry();
+    s.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+    return s;
+  }
+
+  async function bajar(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    const bin = atob((await r.json()).glb);
+    const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return buf.buffer;
+  }
+
+  function piezasDe(gltf) {
+    gltf.scene.updateMatrixWorld(true);
+    const piezas = [];
+    gltf.scene.traverse(o => {
+      if (!o.isMesh && !o.isLineSegments) return;
+      const nombre = (o.parent && o.parent !== gltf.scene ? o.parent.name : '') + o.name;
+      const p = o.geometry.attributes.position, f = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { f[i * 3] = p.getX(i); f[i * 3 + 1] = p.getY(i); f[i * 3 + 2] = p.getZ(i); }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(f, 3));
+      if (o.geometry.index) g.setIndex(o.geometry.index);
+      g.applyMatrix4(o.matrixWorld);
+      const tipo = o.isLineSegments ? (nombre.includes('circulacion') ? 'linea_roja' : 'linea')
+                 : nombre.includes('vidrio') ? 'vidrio' : nombre.includes('circulacion') ? 'circulacion' : 'solido';
+      piezas.push({ g, tipo, bordes: o.isMesh ? new THREE.EdgesGeometry(g, 28) : null });
+    });
+    return piezas;
+  }
+
+  function grupoPiso(piezas, p, M) {
+    const grupo = new THREE.Group();
+    for (const { g, tipo, bordes } of piezas) {
+      if (tipo === 'linea') grupo.add(new THREE.LineSegments(g, M.linea));
+      else if (tipo === 'linea_roja') grupo.add(new THREE.LineSegments(g, M.rojo));
+      else {
+        grupo.add(new THREE.Mesh(g, tipo === 'vidrio' ? M.vidrio : M.blanco));
+        grupo.add(new THREE.LineSegments(bordes, tipo === 'circulacion' ? M.rojo : M.linea));
+        const sec = cortar(g, p.corte - 0.02);
+        if (sec) grupo.add(new THREE.LineSegments(sec, tipo === 'circulacion' ? M.rojo : M.linea));
+      }
+    }
+    if (p.bajo < -1) {
+      const [ax, az, bx, bz] = TAPA, y0 = p.bajo, y1 = p.corte;
+      const q = new THREE.BufferGeometry();
+      q.setAttribute('position', new THREE.Float32BufferAttribute(
+        [ax, y0, az, bx, y0, bz, bx, y1, bz, ax, y0, az, bx, y1, bz, ax, y1, az], 3));
+      const l = new THREE.BufferGeometry();
+      l.setAttribute('position', new THREE.Float32BufferAttribute(
+        [ax, y0, az, bx, y0, bz, bx, y0, bz, bx, y1, bz, bx, y1, bz, ax, y1, az, ax, y1, az, ax, y0, az], 3));
+      grupo.add(new THREE.Mesh(q, M.tapa), new THREE.LineSegments(l, M.linea));
+    }
+    return grupo;
+  }
+
+  function cajaPiso(piezas, p) {
+    const b = new THREE.Box3(), v = new THREE.Vector3();
+    for (const { g, tipo } of piezas) {
+      if (tipo === 'linea' || tipo === 'linea_roja') continue;
+      const a = g.attributes.position;
+      for (let i = 0; i < a.count; i++) {
+        const y = a.getY(i);
+        if (y < p.bajo || y > p.corte || enFuera(a.getX(i), a.getZ(i))) continue;
+        b.expandByPoint(v.set(a.getX(i), y, a.getZ(i)));
+      }
+    }
+    b.min.y = p.bajo; b.max.y = p.corte;
+    return b;
+  }
+
+  const direccion = az => new THREE.Vector3(Math.cos(EL) * Math.cos(az), Math.sin(EL), -Math.cos(EL) * Math.sin(az));
+  // encuadre que sirve para todo el giro: el mayor tamaño entre muchas orientaciones
+  function encuadreGiro(b, asp) {
+    const c = b.getCenter(new THREE.Vector3()), t = new THREE.Vector3();
+    let alto = 0;
+    for (let s = 0; s < 36; s++) {
+      const d = direccion(AZ + s * Math.PI / 18);
+      const vista = new THREE.Matrix4().lookAt(d, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), inv = vista.clone().invert();
+      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+        t.set(x - c.x, y - c.y, z - c.z).applyMatrix4(inv);
+        alto = Math.max(alto, Math.abs(t.y), Math.abs(t.x) / asp);
+      }
+    }
+    return { c, alto: alto * 0.9 };
+  }
+
+  const VUELTA = 48;   // segundos por vuelta completa
+  const pisosVivos = [];
+  async function dibujarPisos() {
+    const buf = await bajar('modelo/edificio.json');
+    const gltf = await new Promise((ok, mal) => new GLTFLoader().parse(buf, '', ok, mal));
+    const piezas = piezasDe(gltf);
+    const lienzo = document.createElement('canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true });
+    renderer.localClippingEnabled = true;
+    renderer.setClearColor(0xffffff, 1);
+    renderer.setPixelRatio(1);
+    for (let i = 0; i < PISOS.length; i++) {
+      const imgs = destinos[i];
+      if (!imgs.length) continue;
+      const p = PISOS[i], ref = imgs[0];
+      const W = Math.round(parseFloat(ref.style.width) * 1.3), H = Math.round(parseFloat(ref.style.height) * 1.3);
+      const { c, alto } = encuadreGiro(cajaPiso(piezas, p), W / H);
+      const cam = new THREE.OrthographicCamera(-alto * W / H, alto * W / H, alto, -alto, 0.1, 3000);
+      const planos = [new THREE.Plane(new THREE.Vector3(0, -1, 0), p.corte), new THREE.Plane(new THREE.Vector3(0, 1, 0), -p.bajo)];
+      const vistas = imgs.map((img, k) => {
+        const scene = new THREE.Scene();
+        scene.add(grupoPiso(piezas, p, materiales(k === 0 ? ROJO : NEGRO)));
+        // el plano pasa a ser un lienzo que se redibuja mientras gira
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        cv.className = img.className; cv.style.cssText = img.style.cssText;
+        cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt);
+        img.replaceWith(cv);
+        return { scene, cv, ctx: cv.getContext('2d') };
+      });
+      pisosVivos.push({ sec: vistas[0].cv.closest('section'), W, H, c, cam, planos, vistas });
+    }
+    const t0 = performance.now();
+    const cuadro = now => {
+      const az = AZ + ((now - t0) / 1000 / VUELTA) * Math.PI * 2;
+      const d = direccion(az);
+      for (const f of pisosVivos) {
+        const r = f.sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) continue;          // solo el piso que está en pantalla
+        f.cam.position.copy(f.c).addScaledVector(d, 1000);
+        f.cam.up.set(0, 1, 0); f.cam.lookAt(f.c); f.cam.updateProjectionMatrix();
+        renderer.setSize(f.W, f.H, false);
+        renderer.clippingPlanes = f.planos;
+        for (const v of f.vistas) {
+          const capa = v.cv.closest('.capa');
+          if (capa && !capa.classList.contains('on')) continue;     // solo la variante visible
+          const pr = v.cv.getBoundingClientRect();
+          if (pr.right < 0 || pr.left > innerWidth) continue;        // fuera de cuadro en el tramo lateral
+          renderer.render(v.scene, f.cam);
+          v.ctx.drawImage(lienzo, 0, 0);
+        }
+      }
+      requestAnimationFrame(cuadro);
+    };
+    requestAnimationFrame(cuadro);
+  }
+  // se carga apenas la página queda quieta, para no frenar el inicio
+  const arrancar = () => dibujarPisos().catch(e => console.warn('modelo 3D no disponible:', e));
+  if (document.readyState === 'complete') setTimeout(arrancar, 800);
+  else addEventListener('load', () => setTimeout(arrancar, 800));
+}
+</script>
+
 </body>
 </html>
